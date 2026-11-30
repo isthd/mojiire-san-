@@ -4,7 +4,9 @@
 //
 // 使えるのはフォルダを直接読み書きできるパソコンの Chrome / Edge だけ（File System Access API）。
 // アプリ（タブ）を開いている間、フォルダを確認する（変更の通知が使えるブラウザではすぐ、それ以外は20秒ごと）。
-// iPad / iPhone の Safari ではフォルダを見ておけないので、ファイルを選んだときに新しいものだけ取り込む。
+// スマホ・iPad の Safari ではフォルダを見ておけないので、「確認」を押してフォルダを選んだときに新しいものだけ取り込み、
+// 書き込んだプロジェクトは ZIP にして共有シートの「"ファイル"に保存」で「文字入れさん」フォルダへ保存してもらう。
+// パソコンはその ZIP を見つけると取り込んでフォルダを書き直す（ZIP は消す）。
 import { create } from 'zustand';
 import {
   countHeic,
@@ -16,18 +18,33 @@ import {
   markerText,
   OUTPUT_DIR,
   parseMarker,
+  pcMergeAction,
+  phoneMergeAction,
   planImports,
+  SETTLE_MS,
   type ListedFile,
   type Listing,
   type PlannedPrint,
 } from '../lib/inboxScan';
-import { PROJECT_FILE } from '../lib/folderLayout';
+import { PROJECT_FILE, safeDirName } from '../lib/folderLayout';
+import { useEditor } from '../store/editorStore';
 import { toast } from '../store/toastStore';
+import { countWrittenPages } from '../lib/homeList';
+import type { ProjectMeta } from '../types/model';
 import { getKV, setKV } from './db';
 import { canPickDirectory, ensurePermission, readTextAt, tryGetDir, writeFileAt, type DirHandle } from './fsAccess';
 import { importPrint } from './printImport';
-import { buildBundle, writeBundles } from './projectFolder';
-import { onProjectChange } from './projectRepo';
+import {
+  buildBundle,
+  bundlesToZip,
+  readProjectSources,
+  upsertProject,
+  writeBundles,
+  type InboxInfo,
+  type InputFile,
+  type ProjectSource,
+} from './projectFolder';
+import { deleteProject, getProjectMeta, onProjectChange } from './projectRepo';
 
 const KV_DIR = 'inboxDir';
 const KV_STATE = 'inboxState';
@@ -47,6 +64,10 @@ interface Persisted {
   dirty: string[];
   /** スマホ・iPad：前に確認したフォルダ（フォルダを見ておけない端末で、ボタンを押して確認する） */
   picked?: PickedFolder | null;
+  /** プロジェクト → 取り込んだ元のファイルのキー */
+  sources?: Record<string, string[]>;
+  /** スマホ：プロジェクト → iCloud と同じだった版（updatedAt） */
+  base?: Record<string, number>;
 }
 
 export interface PickedFolder {
@@ -79,6 +100,8 @@ interface InboxUI {
   revision: number;
   /** スマホ・iPad：前に確認したフォルダ */
   picked: PickedFolder | null;
+  /** 書き込んだが、まだ受け取りフォルダ（iCloud）へ保存していないプロジェクトの数 */
+  pending: number;
 }
 
 export const useInbox = create<InboxUI>(() => ({
@@ -89,6 +112,7 @@ export const useInbox = create<InboxUI>(() => ({
   heic: 0,
   revision: 0,
   picked: null,
+  pending: 0,
 }));
 
 const set = (patch: Partial<InboxUI>) => useInbox.setState(patch);
@@ -113,6 +137,7 @@ function enqueue<T>(job: () => Promise<T>): Promise<T> {
 }
 
 async function savePersisted(): Promise<void> {
+  set({ pending: persisted.dirty.length });
   try {
     await setKV(KV_STATE, persisted);
   } catch (e) {
@@ -125,7 +150,11 @@ async function savePersisted(): Promise<void> {
 interface ReadListing {
   listing: Listing;
   handles: Map<string, FileSystemFileHandle>;
+  /** スマホから保存された ZIP（受け取りフォルダの直下と「文字入れさん」の直下） */
+  zips: { handle: FileSystemFileHandle; parent: FileSystemDirectoryHandle }[];
 }
+
+const isZip = (name: string) => /\.zip$/i.test(name) && !name.startsWith('.');
 
 async function describe(h: FileSystemFileHandle): Promise<ListedFile> {
   const f = await h.getFile();
@@ -135,6 +164,7 @@ async function describe(h: FileSystemFileHandle): Promise<ListedFile> {
 async function readListing(dir: DirHandle): Promise<ReadListing> {
   const listing: Listing = { files: [], dirs: [] };
   const handles = new Map<string, FileSystemFileHandle>();
+  const zips: ReadListing['zips'] = [];
   const add = async (h: FileSystemFileHandle, parent: string | null, into: ListedFile[]) => {
     // 写真・PDF 以外は名前だけ（大きさを調べるためにファイルを開かない）
     if (!isPrintFileName(h.name)) {
@@ -152,10 +182,18 @@ async function readListing(dir: DirHandle): Promise<ReadListing> {
   };
   for await (const h of dir.values()) {
     if (h.kind === 'file') {
+      if (isZip(h.name)) zips.push({ handle: h as FileSystemFileHandle, parent: dir });
       await add(h as FileSystemFileHandle, null, listing.files);
       continue;
     }
-    if (h.name === OUTPUT_DIR || h.name.startsWith('.')) {
+    if (h.name === OUTPUT_DIR) {
+      for await (const c of (h as DirHandle).values()) {
+        if (c.kind === 'file' && isZip(c.name)) zips.push({ handle: c as FileSystemFileHandle, parent: h as DirHandle });
+      }
+      listing.dirs.push({ name: h.name, files: [], isProject: false });
+      continue;
+    }
+    if (h.name.startsWith('.')) {
       listing.dirs.push({ name: h.name, files: [], isProject: false });
       continue;
     }
@@ -168,7 +206,7 @@ async function readListing(dir: DirHandle): Promise<ReadListing> {
     }
     listing.dirs.push({ name: h.name, files, isProject });
   }
-  return { listing, handles };
+  return { listing, handles, zips };
 }
 
 async function outputDir(dir: DirHandle): Promise<FileSystemDirectoryHandle> {
@@ -236,6 +274,7 @@ async function importPlan(dir: DirHandle, plan: PlannedPrint, handles: Map<strin
     await writeMarker(dir, [...persisted.imported, ...(await readMarker(dir))]);
     return;
   }
+  persisted.sources = { ...persisted.sources, [result.meta.id]: plan.keys };
   set({ revision: useInbox.getState().revision + 1 });
   await writeProject(dir, result.meta.id);
   await writeMarker(dir, [...persisted.imported, ...(await readMarker(dir))]);
@@ -254,7 +293,8 @@ function guessImageType(name: string): string {
 async function writeProject(dir: DirHandle, projectId: string): Promise<void> {
   let bundle;
   try {
-    bundle = await buildBundle(projectId, null);
+    const source = persisted.sources?.[projectId];
+    bundle = await buildBundle(projectId, null, source ? { source } : undefined);
   } catch {
     // 削除されたプロジェクト
     delete persisted.synced[projectId];
@@ -306,10 +346,21 @@ onProjectChange((projectId, change) => {
     void savePersisted();
     return;
   }
-  if (!persisted.dirty.includes(projectId)) {
+  const markDirty = () => {
+    if (persisted.dirty.includes(projectId) || !(projectId in persisted.synced)) return;
     persisted.dirty = [...persisted.dirty, projectId];
     void savePersisted();
+  };
+  // スマホ：書き込み・名前の変更（更新日時が変わるもの）だけを「iCloud に保存」の対象にする（開いただけ・サムネイルの更新では数えない）
+  if (useInbox.getState().status === 'unsupported') {
+    if (change === 'document') markDirty();
+    else
+      void getProjectMeta(projectId).then((m) => {
+        if (m && m.updatedAt > (persisted.base?.[projectId] ?? 0)) markDirty();
+      });
+    return;
   }
+  markDirty();
   scheduleSync(projectId);
 });
 
@@ -324,7 +375,12 @@ export async function checkInbox(): Promise<void> {
   const dir = root;
   try {
     await enqueue(async () => {
-      const { listing, handles } = await readListing(dir);
+      const { listing, handles, zips } = await readListing(dir);
+      // スマホで書き込んだプロジェクト（ZIP）を先に取り込む（元のファイルを取り込み済みにして、二重に取り込まないため）
+      for (const z of zips) {
+        if (root !== dir) return;
+        await mergeZip(dir, z.handle, z.parent);
+      }
       const imported = new Set([...persisted.imported, ...(await readMarker(dir))]);
       const plans = planImports(listing, imported, previous, Date.now());
       previous = listingKeys(listing);
@@ -340,6 +396,66 @@ export async function checkInbox(): Promise<void> {
   } finally {
     scanning = false;
     set({ activity: null });
+  }
+}
+
+/** ZIP として届かなかった（文字入れさんのものでない）ZIP。何度も開かないように覚えておく */
+const ignoredZips = new Set<string>();
+
+/** パソコン：スマホから届いた ZIP を取り込んで、プロジェクトのフォルダを書き直し、ZIP を消す */
+async function mergeZip(dir: DirHandle, handle: FileSystemFileHandle, parent: FileSystemDirectoryHandle): Promise<void> {
+  let file: File;
+  try {
+    file = await handle.getFile();
+  } catch {
+    return; // まだダウンロードされていないなど。次の確認で
+  }
+  const key = `${handle.name}|${file.size}|${file.lastModified}`;
+  if (ignoredZips.has(key) || Date.now() - file.lastModified < SETTLE_MS) return;
+  const sources = await readProjectSources([{ path: handle.name, data: file }]).catch(() => []);
+  if (!sources.length) {
+    ignoredZips.add(key);
+    return;
+  }
+  // 編集画面で開いているプロジェクトは、閉じてから取り込む（開いている内容で上書きしてしまわないように）
+  const editing = useEditor.getState().projectId;
+  if (sources.some((src) => src.data.id === editing)) return;
+
+  const names: string[] = [];
+  for (const src of sources) {
+    set({ activity: `スマホで書き込んだ「${src.data.name}」を取り込み中…` });
+    const local = await getProjectMeta(src.data.id);
+    const action = pcMergeAction(local, { updatedAt: src.data.updatedAt, base: src.data.inbox?.base });
+    let meta: ProjectMeta | undefined = local;
+    const keys = src.data.inbox?.source ?? [];
+    // パソコンでも同じプリントを取り込んでいて、スマホではまだ何も書き込んでいなければ、取り込まない（二重にしない）
+    if (action === 'import' && keys.length && !countWrittenPages(src.data.doc)) {
+      const same = Object.entries(persisted.sources ?? {}).find(([other, k]) => other !== src.data.id && k.some((x) => keys.includes(x)));
+      if (same && (await getProjectMeta(same[0]))) continue;
+    }
+    try {
+      if (action === 'import' || action === 'replace') meta = await upsertProject(src);
+      else if (action === 'copy') meta = await upsertProject(src, { copyName: `${src.data.name}（スマホ）` });
+    } catch (e) {
+      console.error('inbox: merge failed', e);
+      toast(`スマホで書き込んだ「${src.data.name}」を取り込めませんでした`, 'error');
+      ignoredZips.add(key);
+      return;
+    }
+    if (!meta) continue;
+    if (keys.length) {
+      persisted.imported = [...new Set([...persisted.imported, ...keys])];
+      persisted.sources = { ...persisted.sources, [meta.id]: keys };
+    }
+    await savePersisted();
+    await writeProject(dir, meta.id);
+    if (action !== 'skip') names.push(action === 'copy' ? `${meta.name}（パソコンの書き込みも残しました）` : meta.name);
+  }
+  await writeMarker(dir, [...persisted.imported, ...(await readMarker(dir))]);
+  await parent.removeEntry(handle.name).catch(() => undefined);
+  if (names.length) {
+    set({ revision: useInbox.getState().revision + 1 });
+    toast(`スマホで書き込んだ「${names.join('」「')}」を取り込みました`);
   }
 }
 
@@ -410,7 +526,7 @@ export function initInbox(): Promise<void> {
         set({ status: 'unsupported' });
         try {
           persisted = { imported: [], synced: {}, dirty: [], ...((await getKV<Persisted>(KV_STATE)) ?? {}) };
-          set({ picked: persisted.picked ?? null });
+          set({ picked: persisted.picked ?? null, pending: persisted.dirty.length });
         } catch {
           /* 取り込み済みの記録がなくても動く */
         }
@@ -495,7 +611,7 @@ export async function stopInbox(): Promise<void> {
   previous = new Set();
   await setKV(KV_DIR, null).catch(() => undefined);
   await savePersisted();
-  set({ status: canPickDirectory() ? 'off' : 'unsupported', dirName: null, lastChecked: null, heic: 0, activity: null, picked: null });
+  set({ status: canPickDirectory() ? 'off' : 'unsupported', dirName: null, lastChecked: null, heic: 0, activity: null, picked: null, pending: 0 });
 }
 
 /** 取り込んだプリントのうち、受け取りフォルダへ書き込んでいるプロジェクトか */
@@ -512,27 +628,62 @@ export interface PickedResult {
   imported: string[];
   /** 取り込み済みで飛ばしたプリントの数 */
   skipped: number;
+  /** パソコン（またはほかのスマホ）で書き込んだのを読み込んだプロジェクトの名前 */
+  updated: string[];
   failed: string[];
   heic: number;
 }
 
 let checkingPicked = false;
 
+/** 受け取りフォルダの中のパス（選んだフォルダ名を除く） */
+function relPath(f: File, hasRoot: boolean): string {
+  const path = f.webkitRelativePath || f.name;
+  return hasRoot ? path.split('/').slice(1).join('/') : path;
+}
+
 /**
- * 選んだフォルダの中身（またはファイル）のうち、まだ取り込んでいないプリントを取り込む。
- * フォルダの分け方はパソコンと同じ（直下のファイル1つ = 1プリント、中のフォルダ = 複数ページのプリント、「文字入れさん」は見ない）。
+ * 選んだフォルダの中身（またはファイル）を確認する。
+ *   1. 「文字入れさん」フォルダのプロジェクト（パソコンが書き込んだもの・スマホが保存した ZIP）のうち、新しいものを読み込む
+ *   2. まだどこでも取り込んでいないプリントを取り込む（フォルダの分け方はパソコンと同じ）
+ * 取り込んだもの・書き込んだものは「iCloud に保存」で受け取りフォルダへ保存する（pending に数える）。
  */
 export async function checkPickedFiles(list: File[]): Promise<PickedResult> {
   await initInbox();
-  const out: PickedResult = { imported: [], skipped: 0, failed: [], heic: 0 };
+  const out: PickedResult = { imported: [], skipped: 0, updated: [], failed: [], heic: 0 };
   if (checkingPicked) return out;
   checkingPicked = true;
   try {
     const { root: folder, listing, byKey } = listingFromPaths(
       list.map((f) => ({ path: f.webkitRelativePath || f.name, name: f.name, size: f.size, lastModified: f.lastModified })),
     );
+    const hasRoot = folder !== null;
     out.heic = countHeic(listing);
-    const imported = new Set(persisted.imported);
+
+    // 1. 「文字入れさん」の中のプロジェクトと、直下の ZIP
+    const projectInputs: InputFile[] = [];
+    let markerKeys: string[] = [];
+    for (const f of list) {
+      const rel = relPath(f, hasRoot);
+      if (rel === `${OUTPUT_DIR}/${MARKER_FILE}`) markerKeys = parseMarker(await f.text().catch(() => null));
+      else if (rel.startsWith(`${OUTPUT_DIR}/`) || (!rel.includes('/') && isZip(rel))) projectInputs.push({ path: rel, data: f });
+    }
+    if (projectInputs.length) {
+      set({ activity: '受け取りフォルダのプロジェクトを確認中…' });
+      const newest = new Map<string, ProjectSource>();
+      for (const src of await readProjectSources(projectInputs).catch(() => [])) {
+        const cur = newest.get(src.data.id);
+        if (!cur || src.data.updatedAt > cur.data.updatedAt) newest.set(src.data.id, src);
+      }
+      for (const src of newest.values()) {
+        const name = await pullProject(src);
+        if (name) out.updated.push(name);
+      }
+    }
+
+    // 2. 新しいプリント（パソコンやスマホで取り込み済みのものは飛ばす）
+    const imported = new Set([...persisted.imported, ...markerKeys]);
+    for (const src of Object.values(persisted.sources ?? {})) for (const k of src) imported.add(k);
     // 選んだ時点でファイルはそろっているので、すべて「落ち着いた」ものとして扱う
     const all = planImports(listing, new Set(), listingKeys(listing), Date.now());
     const plans = planImports(listing, imported, listingKeys(listing), Date.now());
@@ -549,15 +700,20 @@ export async function checkPickedFiles(list: File[]): Promise<PickedResult> {
           autoName: !plan.dir || isGenericName(plan.label),
           onBusy: (m) => set({ activity: `「${plan.label}」${count}：${m}` }),
         });
-        if (r.meta) out.imported.push(r.meta.name);
-        else out.failed.push(plan.label);
+        if (r.meta) {
+          out.imported.push(r.meta.name);
+          // iCloud にはまだないので「iCloud に保存」の対象にする
+          persisted.synced[r.meta.id] = r.meta.name;
+          persisted.sources = { ...persisted.sources, [r.meta.id]: plan.keys };
+          if (!persisted.dirty.includes(r.meta.id)) persisted.dirty = [...persisted.dirty, r.meta.id];
+        } else out.failed.push(plan.label);
       } catch (e) {
         console.error('inbox import failed', e);
         out.failed.push(plan.label);
         continue; // 次の確認でもう一度
       }
       for (const k of plan.keys) imported.add(k);
-      persisted.imported = [...imported];
+      persisted.imported = [...new Set([...persisted.imported, ...plan.keys])];
       await savePersisted();
       set({ revision: useInbox.getState().revision + 1 });
     }
@@ -570,6 +726,86 @@ export async function checkPickedFiles(list: File[]): Promise<PickedResult> {
     checkingPicked = false;
     set({ activity: null });
   }
+}
+
+/** スマホ：受け取りフォルダにあるプロジェクトを、新しければ読み込む。読み込んだら名前を返す */
+async function pullProject(src: ProjectSource): Promise<string | null> {
+  const id = src.data.id;
+  const local = await getProjectMeta(id);
+  const action = phoneMergeAction(local, { updatedAt: src.data.updatedAt }, persisted.dirty.includes(id), persisted.base?.[id]);
+  if (action === 'skip') {
+    // 同じ版なら、これから書き込んだときに保存する対象として覚えておく
+    if (local && local.updatedAt === src.data.updatedAt) {
+      persisted.synced[id] = local.name;
+      persisted.base = { ...persisted.base, [id]: src.data.updatedAt };
+    }
+    return null;
+  }
+  const keys = src.data.inbox?.source ?? [];
+  // 同じプリントをスマホでも取り込んでいて、まだ書き込んでいなければ、パソコンのものにまとめる
+  if (action === 'import' && keys.length) {
+    for (const [other, src2] of Object.entries(persisted.sources ?? {})) {
+      if (other === id || !src2.some((k) => keys.includes(k))) continue;
+      const meta = await getProjectMeta(other);
+      if (meta && !(meta.writtenPages ?? 0)) {
+        await deleteProject(other);
+        delete persisted.sources![other];
+      }
+    }
+  }
+  try {
+    const meta = await upsertProject(src);
+    persisted.synced[id] = meta.name;
+    persisted.base = { ...persisted.base, [id]: src.data.updatedAt };
+    if (keys.length) persisted.sources = { ...persisted.sources, [id]: keys };
+    persisted.dirty = persisted.dirty.filter((x) => x !== id);
+    await savePersisted();
+    set({ revision: useInbox.getState().revision + 1 });
+    return meta.name;
+  } catch (e) {
+    console.warn('inbox: pull failed', src.label, e);
+    return null;
+  }
+}
+
+// ---- スマホ：書き込んだプロジェクトを iCloud（受け取りフォルダの「文字入れさん」）へ保存する ----
+
+export interface PhoneUpload {
+  files: File[];
+  ids: string[];
+  names: string[];
+}
+
+/** まだ保存していないプロジェクトを1つずつ ZIP にする（共有シートはボタンを押した直後にしか開けないので、先に作っておく） */
+export async function preparePhoneUpload(): Promise<PhoneUpload> {
+  await initInbox();
+  const out: PhoneUpload = { files: [], ids: [], names: [] };
+  const taken = new Set<string>();
+  for (const id of persisted.dirty) {
+    const meta = await getProjectMeta(id);
+    if (!meta) continue;
+    const inbox: InboxInfo = {};
+    if (persisted.sources?.[id]) inbox.source = persisted.sources[id];
+    if (persisted.base?.[id]) inbox.base = persisted.base[id];
+    const bundle = await buildBundle(id, null, inbox);
+    let name = safeDirName(meta.name);
+    for (let n = 2; taken.has(name); n++) name = `${safeDirName(meta.name)} (${n})`;
+    taken.add(name);
+    out.files.push(new File([await bundlesToZip([bundle])], `${name}.zip`, { type: 'application/zip' }));
+    out.ids.push(id);
+    out.names.push(meta.name);
+  }
+  return out;
+}
+
+/** 保存できたら、その版を「iCloud と同じ」として覚える */
+export async function commitPhoneUpload(ids: string[]): Promise<void> {
+  for (const id of ids) {
+    const meta = await getProjectMeta(id);
+    if (meta) persisted.base = { ...persisted.base, [id]: meta.updatedAt };
+  }
+  persisted.dirty = persisted.dirty.filter((id) => !ids.includes(id));
+  await savePersisted();
 }
 
 function withType(f: File): File {

@@ -180,7 +180,8 @@ export function Modal({
         aria-modal="true"
         aria-labelledby={titleId}
         className={cx(
-          'flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-2xl bg-white shadow-2xl sm:rounded-2xl',
+          // 色のついた枠の中に置いても文字色を引き継がないように、文字色を決めておく
+          'flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-2xl bg-white text-neutral-900 shadow-2xl sm:rounded-2xl',
           wide ? 'sm:max-w-3xl' : 'sm:max-w-md',
         )}
         style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}

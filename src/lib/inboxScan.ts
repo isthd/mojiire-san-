@@ -185,3 +185,36 @@ export function listingFromPaths(files: PathFile[]): { root: string | null; list
   });
   return { root, listing, byKey };
 }
+
+// ---- スマホとパソコンの間のやりとり ----
+// スマホはフォルダへ書き込めないので、書き込んだプロジェクトを ZIP にして、共有シートの「"ファイル"に保存」で
+// 受け取りフォルダの「文字入れさん」フォルダへ保存してもらう。パソコンはその ZIP を見つけたら取り込んで、
+// プロジェクトのフォルダを書き直し、ZIP を消す。スマホは確認のときに「文字入れさん」の中のプロジェクトも読み込む。
+
+export type MergeAction = 'import' | 'replace' | 'copy' | 'skip';
+
+interface Versioned {
+  updatedAt: number;
+}
+
+/** パソコン：スマホから届いた（ZIP の）プロジェクトをどう取り込むか */
+export function pcMergeAction(local: Versioned | undefined, incoming: Versioned & { base?: number }): MergeAction {
+  if (!local) return 'import';
+  if (incoming.updatedAt === local.updatedAt) return 'skip';
+  // スマホが書き込み始めた版より後に、パソコンでも書き込んでいる → どちらも消さずに両方残す
+  if (local.updatedAt > (incoming.base ?? 0)) return 'copy';
+  return 'replace';
+}
+
+/**
+ * スマホ：受け取りフォルダにあるプロジェクトをどう取り込むか。
+ * @param base スマホが最後に iCloud とそろえた版。フォルダの版がそれと違えば、パソコンで書き込まれた
+ *             （両方で書き込んだときは、スマホの分は「（スマホ）」として別に残っている）ので、フォルダのものにする
+ */
+export function phoneMergeAction(local: Versioned | undefined, incoming: Versioned, localUnsaved: boolean, base?: number): MergeAction {
+  if (!local) return 'import';
+  // スマホで書き込んで、まだ iCloud に保存していないものは上書きしない（保存したあと、パソコン側で両方残す）
+  if (localUnsaved || incoming.updatedAt === local.updatedAt) return 'skip';
+  if (base !== undefined) return incoming.updatedAt !== base ? 'replace' : 'skip';
+  return incoming.updatedAt > local.updatedAt ? 'replace' : 'skip';
+}

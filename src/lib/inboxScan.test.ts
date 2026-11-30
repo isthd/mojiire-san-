@@ -7,6 +7,8 @@ import {
   markerText,
   OUTPUT_DIR,
   parseMarker,
+  pcMergeAction,
+  phoneMergeAction,
   planImports,
   SETTLE_MS,
   type Listing,
@@ -112,5 +114,26 @@ describe('listingFromPaths', () => {
     const { root, listing } = listingFromPaths([p('a.jpg'), p('b.pdf')]);
     expect(root).toBeNull();
     expect(listing.files.map((f) => f.name)).toEqual(['a.jpg', 'b.pdf']);
+  });
+});
+
+describe('スマホとパソコンのやりとり', () => {
+  it('パソコン：なければ取り込み、スマホだけが書き込んだなら置き換え、両方で書き込んだら両方残す', () => {
+    expect(pcMergeAction(undefined, { updatedAt: 5 })).toBe('import');
+    expect(pcMergeAction({ updatedAt: 5 }, { updatedAt: 5, base: 3 })).toBe('skip');
+    expect(pcMergeAction({ updatedAt: 3 }, { updatedAt: 9, base: 3 })).toBe('replace');
+    expect(pcMergeAction({ updatedAt: 7 }, { updatedAt: 9, base: 3 })).toBe('copy');
+    // 前の版が分からなければ、消さずに両方残す
+    expect(pcMergeAction({ updatedAt: 3 }, { updatedAt: 9 })).toBe('copy');
+  });
+  it('スマホ：新しいものだけ置き換え、まだ保存していない書き込みは守る', () => {
+    expect(phoneMergeAction(undefined, { updatedAt: 5 }, false)).toBe('import');
+    expect(phoneMergeAction({ updatedAt: 3 }, { updatedAt: 5 }, false)).toBe('replace');
+    expect(phoneMergeAction({ updatedAt: 5 }, { updatedAt: 3 }, false)).toBe('skip');
+    expect(phoneMergeAction({ updatedAt: 3 }, { updatedAt: 5 }, true)).toBe('skip');
+    // スマホで保存（版 9）したあと、パソコンでも書き込んでいて両方残った（フォルダは版 7 のまま）→ フォルダのものにする
+    expect(phoneMergeAction({ updatedAt: 9 }, { updatedAt: 7 }, false, 9)).toBe('replace');
+    // パソコンがスマホの保存をそのまま取り込んだ → そのまま
+    expect(phoneMergeAction({ updatedAt: 9 }, { updatedAt: 9 }, false, 9)).toBe('skip');
   });
 });

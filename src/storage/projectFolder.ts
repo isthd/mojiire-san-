@@ -28,7 +28,7 @@ import { importBackup } from './backup';
 import { getDB } from './db';
 import { findOrCreateFolder, listFolders } from './folderRepo';
 import { readTextAt, tryGetDir, writeFileAt, type DirHandle } from './fsAccess';
-import { getProjectImages, getProjectMeta, loadDocument } from './projectRepo';
+import { deleteProject, getProjectImages, getProjectMeta, loadDocument } from './projectRepo';
 
 interface FolderProjectFile {
   format: typeof FOLDER_FORMAT;
@@ -42,6 +42,16 @@ interface FolderProjectFile {
   doc: ProjectDoc;
   /** 教科・状態・期限など（後から追加。古いフォルダにはない） */
   meta?: ExtraMeta;
+  /** 受け取りフォルダの記録（後から追加） */
+  inbox?: InboxInfo;
+}
+
+/** 受け取りフォルダの記録。スマホとパソコンで同じプリントを二重に取り込まない・上書きし合わないため */
+export interface InboxInfo {
+  /** 取り込んだ元のファイル（受け取りフォルダの中のキー） */
+  source?: string[];
+  /** スマホで書き込む前の版（その時点の updatedAt）。パソコン側がそれより新しければ、両方で書き込んだとみなす */
+  base?: number;
 }
 
 const README = `このフォルダは「文字入れさん」のプロジェクトです。
@@ -69,7 +79,7 @@ function projectBlob(data: FolderProjectFile): Blob {
   return new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' });
 }
 
-export async function buildBundle(projectId: string, folderName: string | null): Promise<ProjectBundle> {
+export async function buildBundle(projectId: string, folderName: string | null, inbox?: InboxInfo): Promise<ProjectBundle> {
   const meta = await getProjectMeta(projectId);
   const doc = await loadDocument(projectId);
   if (!meta || !doc) throw new Error('プロジェクトが見つかりません');
@@ -97,6 +107,7 @@ export async function buildBundle(projectId: string, folderName: string | null):
     images,
     doc,
     meta: pickExtraMeta(meta),
+    ...(inbox ? { inbox } : {}),
   };
   files.unshift({ path: PROJECT_FILE, data: projectBlob(data) });
   if (meta.thumbnail) files.push({ path: 'thumbnail.jpg', data: meta.thumbnail });
@@ -417,4 +428,48 @@ export async function importFiles(
   onProgress?.(total, total);
   if (!total && !errors.length) errors.push('文字入れさんのプロジェクトが見つかりませんでした');
   return { imported, errors };
+}
+
+// ---- 受け取りフォルダ（スマホとパソコンの間でプロジェクトをやりとりする） ----
+
+export interface ProjectSource {
+  data: FolderProjectFile;
+  /** project.json のあるフォルダ */
+  dir: string;
+  files: Map<string, Blob>;
+  /** 見つけた場所（ZIP のファイル名など） */
+  label: string;
+}
+
+/** ファイルの一覧（ZIP は展開する）から、文字入れさんのプロジェクトのフォルダを読み出す */
+export async function readProjectSources(input: InputFile[]): Promise<ProjectSource[]> {
+  const { files: list } = await expandZips(input.map((f) => ({ ...f, path: f.path.replace(/^\/+/, '') })));
+  const files = new Map(list.map((f) => [f.path, f.data]));
+  const out: ProjectSource[] = [];
+  for (const p of findProjects([...files.keys()])) {
+    try {
+      const data = JSON.parse(await files.get(p.dir ? `${p.dir}/${PROJECT_FILE}` : PROJECT_FILE)!.text()) as FolderProjectFile;
+      if (data?.format !== FOLDER_FORMAT || !data.id || !Array.isArray(data.doc?.pages)) continue;
+      out.push({ data, dir: p.dir, files, label: p.dir || PROJECT_FILE });
+    } catch {
+      /* 読めないものは飛ばす */
+    }
+  }
+  return out;
+}
+
+/**
+ * 同じ ID のプロジェクトを、読み出したものに置き換える（なければ同じ ID で作る）。アプリ内のフォルダ分けは今のまま。
+ * copyName を渡すと、置き換えずに別のプロジェクト（新しい ID）として読み込む。
+ */
+export async function upsertProject(src: ProjectSource, opts: { copyName?: string } = {}): Promise<ProjectMeta> {
+  const existing = await getProjectMeta(src.data.id);
+  const folderId = existing?.folderId ?? null;
+  // 画像がそろっているか先に確かめる（置き換えの途中で失敗して、今のプロジェクトを失わないように）
+  for (const img of src.data.images ?? []) {
+    if (!resolveInDir(src.files, src.dir, img.file)) throw new Error('画像が見つかりません');
+  }
+  if (opts.copyName) return importOne({ ...src.data, id: '', name: opts.copyName }, src.dir, src.files, folderId);
+  if (existing) await deleteProject(existing.id);
+  return importOne(src.data, src.dir, src.files, folderId);
 }
