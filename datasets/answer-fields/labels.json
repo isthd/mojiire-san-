@@ -1,0 +1,8816 @@
+{
+ "version": 1,
+ "samples": [
+  {
+   "file": "real-001.jpg",
+   "layout": "vertical",
+   "strip": true,
+   "note": "国語の縦書き。「①　」の欄（足の短い﹁﹂）。③の欄は閉じかっこが写っていない",
+   "fields": [
+    {
+     "rect": [
+      63,
+      446,
+      26,
+      181
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      0,
+      506,
+      24,
+      139
+     ],
+     "vertical": true,
+     "kind": "kagi",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "file": "syn-000.jpg",
+   "layout": "horizontal",
+   "strip": false,
+   "fields": [
+    {
+     "rect": [
+      193.6,
+      110.6,
+      128.7,
+      12.9
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      269.8,
+      133.7,
+      64.4,
+      12.9
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      113.7,
+      168.5,
+      38.6,
+      12.9
+     ],
+     "vertical": false,
+     "kind": "shell"
+    },
+    {
+     "rect": [
+      255.1,
+      175.2,
+      64.4,
+      12.9
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      176.1,
+      214.5,
+      90.1,
+      12.9
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      318.5,
+      218.2,
+      75.3,
+      17.4
+     ],
+     "vertical": false,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      175.2,
+      235.9,
+      103.0,
+      12.9
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      495.8,
+      269.5,
+      38.6,
+      12.9
+     ],
+     "vertical": false,
+     "kind": "shell"
+    },
+    {
+     "rect": [
+      366.2,
+      287.0,
+      128.7,
+      12.9
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      157.7,
+      341.2,
+      128.7,
+      12.9
+     ],
+     "vertical": false,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      350.6,
+      348.4,
+      77.2,
+      12.9
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      388.3,
+      372.0,
+      115.8,
+      12.9
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      143.1,
+      400.4,
+      75.3,
+      17.4
+     ],
+     "vertical": false,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      373.6,
+      413.9,
+      128.7,
+      12.9
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      334.1,
+      433.2,
+      128.7,
+      12.9
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      281.8,
+      450.9,
+      77.2,
+      12.9
+     ],
+     "vertical": false,
+     "kind": "shell"
+    },
+    {
+     "rect": [
+      164.2,
+      488.9,
+      115.8,
+      12.9
+     ],
+     "vertical": false,
+     "kind": "shell"
+    },
+    {
+     "rect": [
+      396.6,
+      496.7,
+      113.9,
+      17.4
+     ],
+     "vertical": false,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      213.8,
+      533.2,
+      115.8,
+      12.9
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      188.1,
+      550.0,
+      75.3,
+      17.4
+     ],
+     "vertical": false,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      366.3,
+      581.2,
+      77.2,
+      12.9
+     ],
+     "vertical": false,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      196.3,
+      637.7,
+      103.0,
+      12.9
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      325.9,
+      639.9,
+      49.6,
+      17.4
+     ],
+     "vertical": false,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      453.5,
+      648.0,
+      64.4,
+      12.9
+     ],
+     "vertical": false,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      157.8,
+      655.3,
+      126.8,
+      17.4
+     ],
+     "vertical": false,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      463.6,
+      711.5,
+      51.5,
+      12.9
+     ],
+     "vertical": false,
+     "kind": "underline"
+    },
+    {
+     "rect": [
+      308.4,
+      725.8,
+      51.5,
+      12.9
+     ],
+     "vertical": false,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      436.1,
+      753.0,
+      77.2,
+      12.9
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      125.7,
+      781.1,
+      51.5,
+      12.9
+     ],
+     "vertical": false,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      241.3,
+      787.3,
+      103.0,
+      12.9
+     ],
+     "vertical": false,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      460.0,
+      796.0,
+      64.4,
+      12.9
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      330.5,
+      811.2,
+      51.5,
+      12.9
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      136.7,
+      824.9,
+      103.0,
+      12.9
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      368.1,
+      834.8,
+      90.1,
+      12.9
+     ],
+     "vertical": false,
+     "kind": "paren"
+    }
+   ]
+  },
+  {
+   "file": "syn-001.jpg",
+   "layout": "vertical",
+   "strip": false,
+   "fields": [
+    {
+     "rect": [
+      959.1,
+      312.1,
+      27.7,
+      249.7
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      968.3,
+      839.2,
+      27.7,
+      333.0
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      915.4,
+      340.5,
+      27.7,
+      277.5
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      827.3,
+      397.4,
+      27.7,
+      249.7
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      835.1,
+      869.1,
+      27.7,
+      277.5
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      790.5,
+      897.6,
+      27.7,
+      194.2
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      734.4,
+      149.2,
+      27.7,
+      249.7
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      740.5,
+      509.9,
+      27.7,
+      277.5
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      745.4,
+      898.3,
+      27.7,
+      111.0
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      644.3,
+      122.9,
+      27.7,
+      138.7
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      654.6,
+      761.0,
+      27.7,
+      138.7
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      659.3,
+      983.0,
+      27.7,
+      277.5
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      606.4,
+      456.5,
+      27.7,
+      277.5
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      558.0,
+      235.3,
+      27.7,
+      222.0
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      519.8,
+      568.9,
+      27.7,
+      333.0
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      476.6,
+      848.8,
+      32.6,
+      218.5
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      429.0,
+      459.4,
+      27.7,
+      305.2
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      381.9,
+      349.1,
+      27.7,
+      194.2
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      386.2,
+      739.3,
+      32.6,
+      246.3
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      336.6,
+      349.8,
+      27.7,
+      83.2
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      344.7,
+      766.0,
+      27.7,
+      249.7
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      305.9,
+      1182.9,
+      27.7,
+      111.0
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      161.1,
+      463.7,
+      27.7,
+      111.0
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      162.4,
+      631.9,
+      32.6,
+      246.3
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      171.4,
+      990.8,
+      27.7,
+      333.0
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      112.2,
+      159.2,
+      27.7,
+      166.5
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      124.3,
+      880.6,
+      27.7,
+      222.0
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      70.7,
+      298.6,
+      27.7,
+      249.7
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      76.5,
+      687.1,
+      27.7,
+      194.2
+     ],
+     "vertical": true,
+     "kind": "paren"
+    }
+   ]
+  },
+  {
+   "file": "syn-002.jpg",
+   "layout": "vertical",
+   "strip": true,
+   "fields": [
+    {
+     "rect": [
+      109.3,
+      0.0,
+      4.7,
+      138.4
+     ],
+     "vertical": true,
+     "kind": "kagi",
+     "optional": true
+    },
+    {
+     "rect": [
+      63.5,
+      353.3,
+      26.9,
+      107.4
+     ],
+     "vertical": true,
+     "kind": "kagi",
+     "optional": true
+    },
+    {
+     "rect": [
+      17.8,
+      0.0,
+      26.9,
+      4.1
+     ],
+     "vertical": true,
+     "kind": "paren",
+     "optional": true
+    },
+    {
+     "rect": [
+      17.8,
+      299.5,
+      26.9,
+      295.5
+     ],
+     "vertical": true,
+     "kind": "kagi",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "file": "syn-003.jpg",
+   "layout": "vertical",
+   "strip": false,
+   "fields": [
+    {
+     "rect": [
+      922.4,
+      822.5,
+      31.3,
+      312.8
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      895.2,
+      257.7,
+      31.3,
+      93.8
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      829.5,
+      348.9,
+      31.3,
+      344.1
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      809.3,
+      880.1,
+      31.3,
+      218.9
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      773.3,
+      346.4,
+      31.3,
+      344.1
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      743.6,
+      1159.0,
+      31.3,
+      93.8
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      724.5,
+      219.1,
+      31.3,
+      250.2
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      656.1,
+      435.3,
+      31.3,
+      375.3
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      597.9,
+      558.0,
+      31.3,
+      218.9
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      499.6,
+      271.9,
+      31.3,
+      125.1
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      389.1,
+      204.6,
+      31.3,
+      156.4
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      379.7,
+      454.6,
+      31.3,
+      93.8
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      331.6,
+      139.6,
+      31.3,
+      344.1
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      315.4,
+      577.1,
+      31.3,
+      218.9
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      146.0,
+      569.8,
+      31.3,
+      250.2
+     ],
+     "vertical": true,
+     "kind": "paren"
+    }
+   ]
+  },
+  {
+   "file": "syn-004.jpg",
+   "layout": "horizontal",
+   "strip": true,
+   "fields": [
+    {
+     "rect": [
+      78.0,
+      0.0,
+      200.0,
+      8.5
+     ],
+     "vertical": false,
+     "kind": "kagi",
+     "optional": true
+    },
+    {
+     "rect": [
+      278.0,
+      51.1,
+      120.0,
+      40.0
+     ],
+     "vertical": false,
+     "kind": "kagi",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "file": "syn-005.jpg",
+   "layout": "horizontal",
+   "strip": false,
+   "fields": [
+    {
+     "rect": [
+      160.9,
+      78.7,
+      245.9,
+      30.7
+     ],
+     "vertical": false,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      160.8,
+      138.4,
+      153.7,
+      30.7
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      130.0,
+      258.0,
+      307.3,
+      30.7
+     ],
+     "vertical": false,
+     "kind": "shell"
+    },
+    {
+     "rect": [
+      375.8,
+      317.9,
+      245.9,
+      30.7
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      222.0,
+      496.9,
+      92.2,
+      30.7
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      529.2,
+      676.5,
+      276.6,
+      30.7
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      314.0,
+      736.0,
+      245.9,
+      30.7
+     ],
+     "vertical": false,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      375.4,
+      795.8,
+      122.9,
+      30.7
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      283.1,
+      855.5,
+      184.4,
+      30.7
+     ],
+     "vertical": false,
+     "kind": "underline"
+    },
+    {
+     "rect": [
+      344.5,
+      975.0,
+      92.2,
+      30.7
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      129.3,
+      1094.3,
+      122.9,
+      30.7
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      252.1,
+      1154.2,
+      215.1,
+      30.7
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      190.6,
+      1213.9,
+      184.4,
+      30.7
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      528.6,
+      1333.7,
+      307.3,
+      30.7
+     ],
+     "vertical": false,
+     "kind": "paren"
+    }
+   ]
+  },
+  {
+   "file": "syn-006.jpg",
+   "layout": "vertical",
+   "strip": false,
+   "fields": [
+    {
+     "rect": [
+      1011.7,
+      872.3,
+      23.6,
+      236.3
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      1010.6,
+      1179.5,
+      23.6,
+      189.0
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      925.5,
+      328.6,
+      23.6,
+      212.7
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      923.1,
+      942.9,
+      23.6,
+      259.9
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      881.4,
+      281.1,
+      23.6,
+      283.5
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      878.7,
+      1037.2,
+      23.6,
+      212.7
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      749.6,
+      162.5,
+      23.6,
+      212.7
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      746.7,
+      518.7,
+      27.1,
+      138.1
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      704.9,
+      304.1,
+      23.6,
+      212.7
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      659.8,
+      116.7,
+      27.1,
+      185.4
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      660.0,
+      540.2,
+      23.6,
+      141.8
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      614.5,
+      494.6,
+      27.1,
+      67.2
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      569.7,
+      589.0,
+      27.1,
+      209.0
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      526.2,
+      470.7,
+      27.1,
+      114.5
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      524.0,
+      1037.7,
+      27.1,
+      161.8
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      484.6,
+      256.0,
+      23.6,
+      141.8
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      483.3,
+      563.2,
+      23.6,
+      236.3
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      480.9,
+      1153.9,
+      23.6,
+      283.5
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      396.5,
+      255.7,
+      23.6,
+      70.9
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      395.7,
+      468.3,
+      23.6,
+      70.9
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      394.4,
+      704.6,
+      23.6,
+      283.5
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      393.4,
+      1035.4,
+      23.6,
+      141.8
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      350.3,
+      775.3,
+      23.6,
+      118.1
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      307.4,
+      444.4,
+      23.6,
+      141.8
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      304.7,
+      1176.9,
+      23.6,
+      94.5
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      263.6,
+      349.7,
+      23.6,
+      118.1
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      217.4,
+      869.4,
+      23.6,
+      165.4
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      173.4,
+      398.4,
+      27.1,
+      138.1
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      172.4,
+      1129.1,
+      23.6,
+      118.1
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      131.5,
+      231.1,
+      23.6,
+      189.0
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      127.8,
+      1199.8,
+      23.6,
+      236.3
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      85.9,
+      656.2,
+      23.6,
+      118.1
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    }
+   ]
+  },
+  {
+   "file": "syn-007.jpg",
+   "layout": "horizontal",
+   "strip": false,
+   "fields": [
+    {
+     "rect": [
+      87.0,
+      88.4,
+      93.9,
+      21.8
+     ],
+     "vertical": false,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      263.3,
+      115.9,
+      160.2,
+      16.0
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      72.4,
+      156.1,
+      160.2,
+      16.0
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      360.6,
+      146.1,
+      96.1,
+      16.0
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      520.7,
+      140.8,
+      48.1,
+      16.0
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      281.9,
+      182.0,
+      96.1,
+      16.0
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      43.0,
+      224.4,
+      80.1,
+      16.0
+     ],
+     "vertical": false,
+     "kind": "shell"
+    },
+    {
+     "rect": [
+      251.1,
+      214.7,
+      160.2,
+      16.0
+     ],
+     "vertical": false,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      158.9,
+      317.0,
+      144.2,
+      16.0
+     ],
+     "vertical": false,
+     "kind": "shell"
+    },
+    {
+     "rect": [
+      49.4,
+      387.1,
+      128.2,
+      16.0
+     ],
+     "vertical": false,
+     "kind": "underline"
+    },
+    {
+     "rect": [
+      289.5,
+      379.3,
+      48.1,
+      16.0
+     ],
+     "vertical": false,
+     "kind": "shell"
+    },
+    {
+     "rect": [
+      98.7,
+      417.7,
+      144.2,
+      16.0
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      258.8,
+      411.1,
+      160.2,
+      16.0
+     ],
+     "vertical": false,
+     "kind": "underline"
+    },
+    {
+     "rect": [
+      102.3,
+      480.3,
+      142.0,
+      21.8
+     ],
+     "vertical": false,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      373.4,
+      474.4,
+      48.1,
+      16.0
+     ],
+     "vertical": false,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      39.6,
+      515.8,
+      126.0,
+      21.8
+     ],
+     "vertical": false,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      438.7,
+      504.4,
+      64.1,
+      16.0
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      119.8,
+      549.3,
+      80.1,
+      16.0
+     ],
+     "vertical": false,
+     "kind": "shell"
+    },
+    {
+     "rect": [
+      408.0,
+      538.6,
+      48.1,
+      16.0
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      458.6,
+      602.2,
+      48.1,
+      16.0
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      91.6,
+      646.9,
+      176.2,
+      16.0
+     ],
+     "vertical": false,
+     "kind": "underline"
+    },
+    {
+     "rect": [
+      74.3,
+      656.4,
+      570.1,
+      35.9
+     ],
+     "vertical": false,
+     "kind": "sheet"
+    },
+    {
+     "rect": [
+      75.7,
+      694.4,
+      570.1,
+      35.9
+     ],
+     "vertical": false,
+     "kind": "sheet",
+     "optional": true
+    },
+    {
+     "rect": [
+      77.2,
+      732.5,
+      570.1,
+      35.9
+     ],
+     "vertical": false,
+     "kind": "sheet",
+     "optional": true
+    },
+    {
+     "rect": [
+      78.7,
+      770.6,
+      570.1,
+      35.9
+     ],
+     "vertical": false,
+     "kind": "sheet",
+     "optional": true
+    },
+    {
+     "rect": [
+      80.2,
+      808.7,
+      570.1,
+      35.9
+     ],
+     "vertical": false,
+     "kind": "sheet",
+     "optional": true
+    },
+    {
+     "rect": [
+      81.7,
+      846.8,
+      570.1,
+      35.9
+     ],
+     "vertical": false,
+     "kind": "sheet",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "file": "syn-008.jpg",
+   "layout": "horizontal",
+   "strip": false,
+   "fields": [
+    {
+     "rect": [
+      342.8,
+      169.6,
+      243.6,
+      20.3
+     ],
+     "vertical": false,
+     "kind": "underline"
+    },
+    {
+     "rect": [
+      140.2,
+      213.4,
+      121.8,
+      20.3
+     ],
+     "vertical": false,
+     "kind": "underline"
+    },
+    {
+     "rect": [
+      444.6,
+      211.2,
+      81.2,
+      20.3
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      140.5,
+      255.3,
+      101.5,
+      20.3
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      100.3,
+      297.5,
+      81.2,
+      20.3
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      262.9,
+      337.6,
+      203.0,
+      20.3
+     ],
+     "vertical": false,
+     "kind": "underline"
+    },
+    {
+     "rect": [
+      121.5,
+      422.6,
+      121.8,
+      20.3
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      283.9,
+      421.2,
+      162.4,
+      20.3
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      142.1,
+      464.4,
+      81.2,
+      20.3
+     ],
+     "vertical": false,
+     "kind": "shell"
+    },
+    {
+     "rect": [
+      426.3,
+      462.1,
+      121.8,
+      20.3
+     ],
+     "vertical": false,
+     "kind": "underline"
+    },
+    {
+     "rect": [
+      406.3,
+      503.7,
+      203.0,
+      20.3
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      203.6,
+      547.2,
+      182.7,
+      20.3
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      367.0,
+      671.6,
+      121.8,
+      20.3
+     ],
+     "vertical": false,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      327.0,
+      755.4,
+      162.4,
+      20.3
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      205.5,
+      798.1,
+      162.4,
+      20.3
+     ],
+     "vertical": false,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      145.0,
+      840.6,
+      101.5,
+      20.3
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      186.5,
+      965.7,
+      101.5,
+      20.3
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      531.5,
+      963.1,
+      101.5,
+      20.3
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      105.6,
+      1007.9,
+      162.4,
+      20.3
+     ],
+     "vertical": false,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      450.7,
+      1005.4,
+      142.1,
+      20.3
+     ],
+     "vertical": false,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      248.4,
+      1090.5,
+      142.1,
+      20.3
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    }
+   ]
+  },
+  {
+   "file": "syn-009.jpg",
+   "layout": "vertical",
+   "strip": false,
+   "fields": [
+    {
+     "rect": [
+      1428.0,
+      519.5,
+      24.2,
+      145.3
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      1370.7,
+      135.1,
+      28.0,
+      69.2
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      1379.1,
+      278.6,
+      24.2,
+      266.4
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      1389.0,
+      641.7,
+      24.2,
+      266.4
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      1329.0,
+      86.1,
+      24.2,
+      193.7
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      1289.0,
+      184.1,
+      24.2,
+      290.6
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      1297.3,
+      523.0,
+      24.2,
+      217.9
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      1200.3,
+      210.7,
+      24.2,
+      169.5
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      1161.0,
+      381.4,
+      24.2,
+      169.5
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      1111.5,
+      164.7,
+      24.2,
+      193.7
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      1069.6,
+      190.1,
+      24.2,
+      290.6
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      1026.7,
+      336.6,
+      24.2,
+      72.6
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      1038.2,
+      748.1,
+      24.2,
+      96.9
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      982.1,
+      313.5,
+      24.2,
+      72.6
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      993.0,
+      604.0,
+      24.2,
+      290.6
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      940.9,
+      387.3,
+      24.2,
+      121.1
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      951.7,
+      798.9,
+      24.2,
+      96.9
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      890.1,
+      122.2,
+      24.2,
+      145.3
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      855.4,
+      462.3,
+      24.2,
+      145.3
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      862.3,
+      704.4,
+      24.2,
+      169.5
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      803.6,
+      124.6,
+      24.2,
+      242.2
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      814.8,
+      511.9,
+      24.2,
+      290.6
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      754.8,
+      79.1,
+      28.0,
+      117.6
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      774.5,
+      731.0,
+      24.2,
+      121.1
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      716.1,
+      127.0,
+      24.2,
+      266.4
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      725.0,
+      538.6,
+      24.2,
+      96.9
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      731.3,
+      708.0,
+      24.2,
+      217.9
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      641.5,
+      710.4,
+      24.2,
+      72.6
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      595.6,
+      566.3,
+      24.2,
+      217.9
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      411.9,
+      256.4,
+      24.2,
+      242.2
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      425.3,
+      837.4,
+      24.2,
+      72.6
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      144.6,
+      216.9,
+      28.0,
+      190.3
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      161.3,
+      796.1,
+      24.2,
+      121.1
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    }
+   ]
+  },
+  {
+   "file": "syn-010.jpg",
+   "layout": "horizontal",
+   "strip": false,
+   "fields": [
+    {
+     "rect": [
+      403.4,
+      140.7,
+      63.1,
+      21.0
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      487.5,
+      139.9,
+      84.1,
+      21.0
+     ],
+     "vertical": false,
+     "kind": "underline"
+    },
+    {
+     "rect": [
+      361.7,
+      179.5,
+      147.2,
+      21.0
+     ],
+     "vertical": false,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      634.9,
+      177.1,
+      168.2,
+      21.0
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      552.9,
+      251.6,
+      165.5,
+      28.8
+     ],
+     "vertical": false,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      509.8,
+      294.5,
+      189.2,
+      21.0
+     ],
+     "vertical": false,
+     "kind": "underline"
+    },
+    {
+     "rect": [
+      236.8,
+      335.8,
+      168.2,
+      21.0
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      552.2,
+      333.4,
+      84.1,
+      21.0
+     ],
+     "vertical": false,
+     "kind": "underline"
+    },
+    {
+     "rect": [
+      300.2,
+      374.5,
+      63.1,
+      21.0
+     ],
+     "vertical": false,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      573.5,
+      371.9,
+      126.1,
+      21.0
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      447.7,
+      411.5,
+      189.2,
+      21.0
+     ],
+     "vertical": false,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      342.9,
+      451.3,
+      168.2,
+      21.0
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      574.2,
+      449.3,
+      189.2,
+      21.0
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      196.1,
+      491.3,
+      189.2,
+      21.0
+     ],
+     "vertical": false,
+     "kind": "shell"
+    },
+    {
+     "rect": [
+      553.5,
+      488.4,
+      168.2,
+      21.0
+     ],
+     "vertical": false,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      301.5,
+      529.2,
+      189.2,
+      21.0
+     ],
+     "vertical": false,
+     "kind": "shell"
+    },
+    {
+     "rect": [
+      616.9,
+      526.6,
+      168.2,
+      21.0
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      196.8,
+      568.8,
+      210.2,
+      21.0
+     ],
+     "vertical": false,
+     "kind": "shell"
+    },
+    {
+     "rect": [
+      722.3,
+      564.9,
+      84.1,
+      21.0
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      512.4,
+      605.3,
+      126.1,
+      21.0
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      449.7,
+      645.0,
+      63.1,
+      21.0
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      388.3,
+      680.0,
+      165.5,
+      28.8
+     ],
+     "vertical": false,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      303.5,
+      761.9,
+      231.3,
+      21.0
+     ],
+     "vertical": false,
+     "kind": "underline"
+    },
+    {
+     "rect": [
+      219.7,
+      801.5,
+      210.2,
+      21.0
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      493.0,
+      799.2,
+      210.2,
+      21.0
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      220.4,
+      879.8,
+      63.1,
+      21.0
+     ],
+     "vertical": false,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      241.7,
+      918.4,
+      63.1,
+      21.0
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      326.2,
+      956.4,
+      105.1,
+      21.0
+     ],
+     "vertical": false,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      641.5,
+      953.6,
+      126.1,
+      21.0
+     ],
+     "vertical": false,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      536.7,
+      993.0,
+      210.2,
+      21.0
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      663.5,
+      1069.9,
+      126.1,
+      21.0
+     ],
+     "vertical": false,
+     "kind": "shell"
+    },
+    {
+     "rect": [
+      391.2,
+      1188.7,
+      105.1,
+      21.0
+     ],
+     "vertical": false,
+     "kind": "shell"
+    }
+   ]
+  },
+  {
+   "file": "syn-011.jpg",
+   "layout": "vertical",
+   "strip": false,
+   "fields": [
+    {
+     "rect": [
+      649.2,
+      242.4,
+      21.7,
+      71.8
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      650.8,
+      389.7,
+      18.6,
+      222.7
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      618.0,
+      371.2,
+      18.6,
+      222.7
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      585.1,
+      111.3,
+      18.6,
+      185.6
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      519.5,
+      352.6,
+      18.6,
+      74.2
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      486.6,
+      92.8,
+      18.6,
+      204.1
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      486.6,
+      463.9,
+      18.6,
+      167.0
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      486.6,
+      723.7,
+      18.6,
+      204.1
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      453.8,
+      148.5,
+      18.6,
+      129.9
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      421.0,
+      129.9,
+      18.6,
+      111.3
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      421.0,
+      575.3,
+      18.6,
+      111.3
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      388.1,
+      556.7,
+      18.6,
+      111.3
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      355.3,
+      185.6,
+      18.6,
+      129.9
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      353.7,
+      520.8,
+      21.7,
+      164.6
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      355.3,
+      835.1,
+      18.6,
+      74.2
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      322.5,
+      463.9,
+      18.6,
+      204.1
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      289.6,
+      556.7,
+      18.6,
+      92.8
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      255.2,
+      316.7,
+      21.7,
+      164.6
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      256.8,
+      779.4,
+      18.6,
+      92.8
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      224.0,
+      222.7,
+      18.6,
+      129.9
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      222.4,
+      520.8,
+      21.7,
+      109.0
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      191.1,
+      148.5,
+      18.6,
+      129.9
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      191.1,
+      501.1,
+      18.6,
+      222.7
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      191.1,
+      853.6,
+      18.6,
+      55.7
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      125.5,
+      259.8,
+      18.6,
+      55.7
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      92.7,
+      148.5,
+      18.6,
+      167.0
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      92.7,
+      612.4,
+      18.6,
+      74.2
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    }
+   ]
+  },
+  {
+   "file": "syn-012.jpg",
+   "layout": "vertical",
+   "strip": false,
+   "fields": [
+    {
+     "rect": [
+      627.1,
+      273.9,
+      18.9,
+      75.7
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      633.4,
+      671.5,
+      18.9,
+      208.3
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      560.0,
+      180.1,
+      18.9,
+      94.7
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      563.3,
+      407.3,
+      18.9,
+      113.6
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      564.8,
+      654.6,
+      22.3,
+      92.3
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      528.8,
+      313.1,
+      18.9,
+      75.7
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      532.5,
+      540.3,
+      18.9,
+      170.4
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      495.1,
+      256.7,
+      18.9,
+      75.7
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      499.4,
+      521.8,
+      18.9,
+      189.4
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      460.8,
+      143.5,
+      18.9,
+      113.6
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      363.8,
+      277.4,
+      18.9,
+      113.6
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      366.7,
+      466.8,
+      18.9,
+      151.5
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      370.3,
+      713.0,
+      18.9,
+      189.4
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      299.9,
+      392.0,
+      18.9,
+      170.4
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      265.5,
+      297.7,
+      18.9,
+      151.5
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      271.5,
+      771.1,
+      18.9,
+      75.7
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      206.6,
+      828.8,
+      18.9,
+      113.6
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      131.0,
+      129.1,
+      18.9,
+      75.7
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      138.6,
+      640.4,
+      18.9,
+      170.4
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      99.4,
+      205.3,
+      18.9,
+      132.6
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      103.3,
+      470.4,
+      18.9,
+      170.4
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      106.9,
+      735.5,
+      18.9,
+      170.4
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      31.9,
+      188.4,
+      22.3,
+      168.1
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      37.0,
+      452.4,
+      18.9,
+      151.5
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    }
+   ]
+  },
+  {
+   "file": "syn-013.jpg",
+   "layout": "horizontal",
+   "strip": false,
+   "fields": [
+    {
+     "rect": [
+      420.0,
+      85.7,
+      87.9,
+      17.6
+     ],
+     "vertical": false,
+     "kind": "shell"
+    },
+    {
+     "rect": [
+      472.4,
+      114.8,
+      105.5,
+      17.6
+     ],
+     "vertical": false,
+     "kind": "underline"
+    },
+    {
+     "rect": [
+      278.7,
+      141.0,
+      105.5,
+      17.6
+     ],
+     "vertical": false,
+     "kind": "underline"
+    },
+    {
+     "rect": [
+      453.5,
+      228.0,
+      52.7,
+      17.6
+     ],
+     "vertical": false,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      154.3,
+      253.6,
+      175.8,
+      17.6
+     ],
+     "vertical": false,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      488.0,
+      285.2,
+      52.7,
+      17.6
+     ],
+     "vertical": false,
+     "kind": "shell"
+    },
+    {
+     "rect": [
+      311.9,
+      312.3,
+      175.8,
+      17.6
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      170.9,
+      338.5,
+      87.9,
+      17.6
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      346.0,
+      397.4,
+      87.9,
+      17.6
+     ],
+     "vertical": false,
+     "kind": "shell"
+    },
+    {
+     "rect": [
+      152.0,
+      452.7,
+      211.0,
+      17.6
+     ],
+     "vertical": false,
+     "kind": "underline"
+    },
+    {
+     "rect": [
+      221.6,
+      509.7,
+      87.9,
+      17.6
+     ],
+     "vertical": false,
+     "kind": "underline"
+    },
+    {
+     "rect": [
+      520.5,
+      513.2,
+      87.9,
+      17.6
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      203.7,
+      538.1,
+      123.1,
+      17.6
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      449.8,
+      541.3,
+      175.8,
+      17.6
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      274.6,
+      592.2,
+      67.9,
+      23.9
+     ],
+     "vertical": false,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      396.4,
+      597.4,
+      158.2,
+      17.6
+     ],
+     "vertical": false,
+     "kind": "underline"
+    },
+    {
+     "rect": [
+      378.5,
+      625.7,
+      175.8,
+      17.6
+     ],
+     "vertical": false,
+     "kind": "underline"
+    },
+    {
+     "rect": [
+      184.8,
+      651.2,
+      70.3,
+      17.6
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      111.3,
+      704.3,
+      625.1,
+      39.4
+     ],
+     "vertical": false,
+     "kind": "sheet"
+    },
+    {
+     "rect": [
+      110.8,
+      746.1,
+      625.1,
+      39.4
+     ],
+     "vertical": false,
+     "kind": "sheet"
+    },
+    {
+     "rect": [
+      110.3,
+      787.9,
+      625.1,
+      39.4
+     ],
+     "vertical": false,
+     "kind": "sheet"
+    },
+    {
+     "rect": [
+      109.8,
+      829.8,
+      625.1,
+      39.4
+     ],
+     "vertical": false,
+     "kind": "sheet"
+    }
+   ]
+  },
+  {
+   "file": "syn-014.jpg",
+   "layout": "vertical",
+   "strip": true,
+   "fields": [
+    {
+     "rect": [
+      7.5,
+      157.1,
+      19.3,
+      116.0
+     ],
+     "vertical": true,
+     "kind": "kagi",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "file": "syn-015.jpg",
+   "layout": "vertical",
+   "strip": false,
+   "fields": [
+    {
+     "rect": [
+      1194.2,
+      263.4,
+      31.8,
+      381.2
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      1130.9,
+      168.1,
+      31.8,
+      190.6
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      1130.9,
+      422.3,
+      31.8,
+      317.7
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      1067.6,
+      422.3,
+      31.8,
+      190.6
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      1004.3,
+      168.1,
+      31.8,
+      317.7
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      941.0,
+      390.5,
+      31.8,
+      95.3
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      941.0,
+      581.1,
+      31.8,
+      95.3
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      877.7,
+      581.1,
+      31.8,
+      190.6
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      624.4,
+      581.1,
+      31.8,
+      127.1
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      371.2,
+      263.4,
+      31.8,
+      190.6
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      307.9,
+      327.0,
+      31.8,
+      95.3
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      244.6,
+      358.7,
+      31.8,
+      95.3
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      181.3,
+      390.5,
+      31.8,
+      222.4
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    }
+   ]
+  },
+  {
+   "file": "syn-016.jpg",
+   "layout": "vertical",
+   "strip": false,
+   "fields": [
+    {
+     "rect": [
+      664.3,
+      271.9,
+      22.1,
+      132.4
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      591.8,
+      117.5,
+      22.1,
+      176.5
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      591.8,
+      338.1,
+      22.1,
+      220.6
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      555.5,
+      117.5,
+      22.1,
+      66.2
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      519.2,
+      95.4,
+      22.1,
+      264.8
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      519.2,
+      426.4,
+      22.1,
+      220.6
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      519.2,
+      735.3,
+      22.1,
+      154.5
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      483.0,
+      205.7,
+      22.1,
+      110.3
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      483.0,
+      448.5,
+      22.1,
+      154.5
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      483.0,
+      713.2,
+      22.1,
+      242.7
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      446.7,
+      625.0,
+      22.1,
+      132.4
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      410.4,
+      360.2,
+      22.1,
+      110.3
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      410.4,
+      779.4,
+      22.1,
+      66.2
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      372.0,
+      229.0,
+      26.3,
+      130.0
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      372.0,
+      405.5,
+      26.3,
+      85.9
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      337.9,
+      536.7,
+      22.1,
+      110.3
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      337.9,
+      801.5,
+      22.1,
+      132.4
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      299.5,
+      471.7,
+      26.3,
+      174.1
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      299.5,
+      824.8,
+      26.3,
+      85.9
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      265.3,
+      139.5,
+      22.1,
+      264.8
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      229.0,
+      271.9,
+      22.1,
+      154.5
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      229.0,
+      514.7,
+      22.1,
+      110.3
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      229.0,
+      757.4,
+      22.1,
+      154.5
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      83.9,
+      558.8,
+      22.1,
+      154.5
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      47.7,
+      669.1,
+      22.1,
+      110.3
+     ],
+     "vertical": true,
+     "kind": "paren"
+    }
+   ]
+  },
+  {
+   "file": "syn-017.jpg",
+   "layout": "horizontal",
+   "strip": false,
+   "fields": [
+    {
+     "rect": [
+      341.2,
+      133.1,
+      67.9,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "underline"
+    },
+    {
+     "rect": [
+      356.1,
+      154.7,
+      106.9,
+      18.6
+     ],
+     "vertical": false,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      491.0,
+      155.2,
+      67.9,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "underline"
+    },
+    {
+     "rect": [
+      464.3,
+      180.3,
+      67.9,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      288.0,
+      207.9,
+      67.9,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      206.9,
+      233.8,
+      67.9,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "underline"
+    },
+    {
+     "rect": [
+      315.6,
+      232.0,
+      67.9,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      153.4,
+      283.9,
+      81.5,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      222.7,
+      305.0,
+      66.1,
+      18.6
+     ],
+     "vertical": false,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      235.7,
+      331.9,
+      67.9,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "shell"
+    },
+    {
+     "rect": [
+      440.0,
+      352.5,
+      135.9,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "shell"
+    },
+    {
+     "rect": [
+      155.4,
+      406.9,
+      95.1,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "shell"
+    },
+    {
+     "rect": [
+      292.2,
+      402.4,
+      52.5,
+      18.6
+     ],
+     "vertical": false,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      427.2,
+      402.0,
+      135.9,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "underline"
+    },
+    {
+     "rect": [
+      183.0,
+      431.1,
+      81.5,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      319.3,
+      453.3,
+      108.7,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "underline"
+    },
+    {
+     "rect": [
+      536.7,
+      450.1,
+      54.4,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      442.4,
+      500.7,
+      81.5,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "shell"
+    },
+    {
+     "rect": [
+      211.8,
+      528.9,
+      108.7,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      470.0,
+      524.6,
+      108.7,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      538.4,
+      548.7,
+      40.8,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "shell"
+    },
+    {
+     "rect": [
+      185.9,
+      603.8,
+      40.8,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      430.5,
+      599.1,
+      122.3,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "shell"
+    },
+    {
+     "rect": [
+      281.4,
+      626.9,
+      40.8,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      377.0,
+      649.5,
+      81.5,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      200.7,
+      676.7,
+      135.9,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      404.5,
+      673.9,
+      54.4,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      513.2,
+      671.7,
+      108.7,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "underline"
+    },
+    {
+     "rect": [
+      201.1,
+      701.3,
+      135.9,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "underline"
+    },
+    {
+     "rect": [
+      364.2,
+      698.6,
+      135.9,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      242.7,
+      750.4,
+      67.9,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      202.8,
+      800.6,
+      40.8,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      284.3,
+      798.4,
+      135.9,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    }
+   ]
+  },
+  {
+   "file": "syn-018.jpg",
+   "layout": "horizontal",
+   "strip": false,
+   "fields": [
+    {
+     "rect": [
+      92.9,
+      155.8,
+      83.3,
+      16.7
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      209.4,
+      152.3,
+      166.6,
+      16.7
+     ],
+     "vertical": false,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      126.9,
+      189.3,
+      99.9,
+      16.7
+     ],
+     "vertical": false,
+     "kind": "shell"
+    },
+    {
+     "rect": [
+      294.2,
+      219.7,
+      149.9,
+      16.7
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      79.7,
+      256.3,
+      114.1,
+      22.5
+     ],
+     "vertical": false,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      147.8,
+      323.3,
+      164.1,
+      22.5
+     ],
+     "vertical": false,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      347.2,
+      356.9,
+      116.6,
+      16.7
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      381.2,
+      390.0,
+      183.2,
+      16.7
+     ],
+     "vertical": false,
+     "kind": "underline"
+    },
+    {
+     "rect": [
+      115.6,
+      431.2,
+      99.9,
+      16.7
+     ],
+     "vertical": false,
+     "kind": "shell"
+    },
+    {
+     "rect": [
+      116.3,
+      465.7,
+      99.9,
+      16.7
+     ],
+     "vertical": false,
+     "kind": "underline"
+    },
+    {
+     "rect": [
+      532.6,
+      456.8,
+      83.3,
+      16.7
+     ],
+     "vertical": false,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      217.0,
+      497.8,
+      116.6,
+      16.7
+     ],
+     "vertical": false,
+     "kind": "underline"
+    },
+    {
+     "rect": [
+      434.2,
+      527.4,
+      133.2,
+      16.7
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      203.1,
+      564.3,
+      114.1,
+      22.5
+     ],
+     "vertical": false,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      285.8,
+      600.6,
+      50.0,
+      16.7
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      552.3,
+      594.6,
+      66.6,
+      16.7
+     ],
+     "vertical": false,
+     "kind": "shell"
+    },
+    {
+     "rect": [
+      222.0,
+      667.8,
+      80.8,
+      22.5
+     ],
+     "vertical": false,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      403.9,
+      666.4,
+      116.6,
+      16.7
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      472.0,
+      734.4,
+      66.6,
+      16.7
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      87.5,
+      771.0,
+      603.3,
+      37.0
+     ],
+     "vertical": false,
+     "kind": "sheet"
+    },
+    {
+     "rect": [
+      88.3,
+      810.5,
+      603.3,
+      37.0
+     ],
+     "vertical": false,
+     "kind": "sheet"
+    },
+    {
+     "rect": [
+      89.2,
+      850.0,
+      603.3,
+      37.0
+     ],
+     "vertical": false,
+     "kind": "sheet"
+    }
+   ]
+  },
+  {
+   "file": "syn-019.jpg",
+   "layout": "vertical",
+   "strip": false,
+   "fields": [
+    {
+     "rect": [
+      975.7,
+      454.0,
+      19.6,
+      137.0
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      885.6,
+      182.7,
+      19.6,
+      156.5
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      895.1,
+      534.8,
+      19.6,
+      58.7
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      761.3,
+      127.9,
+      19.6,
+      176.1
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      687.4,
+      404.2,
+      19.6,
+      137.0
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      595.9,
+      134.2,
+      23.1,
+      173.7
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      512.4,
+      76.9,
+      19.6,
+      78.3
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      476.7,
+      254.2,
+      19.6,
+      58.7
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      321.9,
+      533.1,
+      19.6,
+      78.3
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      187.5,
+      126.2,
+      19.6,
+      156.5
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      145.5,
+      167.8,
+      23.1,
+      115.0
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      151.6,
+      382.9,
+      23.1,
+      75.9
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      108.5,
+      226.6,
+      19.6,
+      137.0
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      64.8,
+      169.2,
+      19.6,
+      78.3
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    }
+   ]
+  },
+  {
+   "file": "syn-020.jpg",
+   "layout": "vertical",
+   "strip": false,
+   "fields": [
+    {
+     "rect": [
+      940.3,
+      155.8,
+      21.7,
+      108.6
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      943.9,
+      416.4,
+      21.7,
+      152.0
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      866.3,
+      178.5,
+      21.7,
+      130.3
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      869.5,
+      395.7,
+      21.7,
+      195.5
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      831.6,
+      506.4,
+      24.8,
+      105.2
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      792.1,
+      157.7,
+      21.7,
+      195.5
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      755.7,
+      201.6,
+      21.7,
+      238.9
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      721.3,
+      506.2,
+      21.7,
+      65.2
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      642.6,
+      159.6,
+      21.7,
+      86.9
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      608.0,
+      377.3,
+      21.7,
+      65.2
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      610.0,
+      529.3,
+      21.7,
+      65.2
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      570.7,
+      312.6,
+      21.7,
+      173.8
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      573.2,
+      551.5,
+      21.7,
+      86.9
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      533.8,
+      313.1,
+      21.7,
+      217.2
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      494.6,
+      205.0,
+      21.7,
+      130.3
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      498.4,
+      487.3,
+      21.7,
+      152.0
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      456.9,
+      162.0,
+      21.7,
+      130.3
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      421.6,
+      314.5,
+      21.7,
+      130.3
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      424.2,
+      510.0,
+      21.7,
+      130.3
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      384.3,
+      336.8,
+      21.7,
+      65.2
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      386.8,
+      510.5,
+      21.7,
+      108.6
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      347.7,
+      293.8,
+      21.7,
+      238.9
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      309.1,
+      185.7,
+      21.7,
+      238.9
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      199.9,
+      447.7,
+      21.7,
+      86.9
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      159.2,
+      187.6,
+      21.7,
+      65.2
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      163.5,
+      469.9,
+      21.7,
+      173.8
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      87.9,
+      427.5,
+      21.7,
+      65.2
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      50.4,
+      384.5,
+      21.7,
+      108.6
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    }
+   ]
+  },
+  {
+   "file": "syn-021.jpg",
+   "layout": "vertical",
+   "strip": true,
+   "fields": [
+    {
+     "rect": [
+      39.3,
+      337.7,
+      33.0,
+      330.0
+     ],
+     "vertical": true,
+     "kind": "kagi",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "file": "syn-022.jpg",
+   "layout": "horizontal",
+   "strip": false,
+   "fields": [
+    {
+     "rect": [
+      182.6,
+      92.1,
+      276.3,
+      37.4
+     ],
+     "vertical": false,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      517.5,
+      104.8,
+      140.6,
+      28.1
+     ],
+     "vertical": false,
+     "kind": "shell"
+    },
+    {
+     "rect": [
+      291.1,
+      148.7,
+      84.3,
+      28.1
+     ],
+     "vertical": false,
+     "kind": "shell"
+    },
+    {
+     "rect": [
+      712.6,
+      163.9,
+      253.0,
+      28.1
+     ],
+     "vertical": false,
+     "kind": "shell"
+    },
+    {
+     "rect": [
+      1106.1,
+      174.1,
+      140.6,
+      28.1
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      373.8,
+      203.6,
+      140.6,
+      28.1
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      400.3,
+      259.0,
+      337.4,
+      28.1
+     ],
+     "vertical": false,
+     "kind": "underline"
+    },
+    {
+     "rect": [
+      92.1,
+      294.1,
+      163.9,
+      37.4
+     ],
+     "vertical": false,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      369.2,
+      358.7,
+      168.7,
+      28.1
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      285.7,
+      404.4,
+      248.2,
+      37.4
+     ],
+     "vertical": false,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      533.1,
+      517.7,
+      112.5,
+      28.1
+     ],
+     "vertical": false,
+     "kind": "underline"
+    },
+    {
+     "rect": [
+      814.2,
+      526.6,
+      140.6,
+      28.1
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      132.7,
+      621.0,
+      1196.9,
+      62.7
+     ],
+     "vertical": false,
+     "kind": "sheet"
+    },
+    {
+     "rect": [
+      130.7,
+      688.5,
+      1196.9,
+      62.7
+     ],
+     "vertical": false,
+     "kind": "sheet"
+    },
+    {
+     "rect": [
+      128.7,
+      755.9,
+      1196.9,
+      62.7
+     ],
+     "vertical": false,
+     "kind": "sheet"
+    }
+   ]
+  },
+  {
+   "file": "syn-023.jpg",
+   "layout": "vertical",
+   "strip": false,
+   "fields": [
+    {
+     "rect": [
+      995.8,
+      642.3,
+      26.5,
+      292.0
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      903.4,
+      139.7,
+      26.5,
+      265.5
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      862.0,
+      167.0,
+      26.5,
+      185.8
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      866.9,
+      458.9,
+      26.5,
+      106.2
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      827.2,
+      539.4,
+      26.5,
+      106.2
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      834.7,
+      857.8,
+      26.5,
+      238.9
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      740.5,
+      302.1,
+      26.5,
+      132.7
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      745.5,
+      622.3,
+      31.0,
+      235.4
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      662.0,
+      436.4,
+      26.5,
+      265.5
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      672.2,
+      1101.7,
+      31.0,
+      208.8
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      629.6,
+      914.9,
+      26.5,
+      212.4
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      575.6,
+      225.7,
+      26.5,
+      265.5
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      588.2,
+      915.7,
+      26.5,
+      185.8
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      591.4,
+      1236.0,
+      31.0,
+      102.6
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      540.8,
+      571.5,
+      26.5,
+      238.9
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      492.8,
+      388.3,
+      31.0,
+      129.2
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      376.2,
+      601.2,
+      26.5,
+      185.8
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      299.7,
+      868.2,
+      26.5,
+      265.5
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      169.3,
+      552.1,
+      26.5,
+      185.8
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      84.6,
+      447.6,
+      26.5,
+      159.3
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      90.3,
+      739.5,
+      26.5,
+      159.3
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      99.3,
+      1217.2,
+      26.5,
+      132.7
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    }
+   ]
+  },
+  {
+   "file": "syn-024.jpg",
+   "layout": "vertical",
+   "strip": true,
+   "fields": [
+    {
+     "rect": [
+      74.3,
+      184.2,
+      34.1,
+      341.4
+     ],
+     "vertical": true,
+     "kind": "kagi",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "file": "syn-025.jpg",
+   "layout": "vertical",
+   "strip": false,
+   "fields": [
+    {
+     "rect": [
+      957.3,
+      429.1,
+      22.2,
+      111.1
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      921.6,
+      161.4,
+      22.2,
+      222.1
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      880.2,
+      160.1,
+      22.2,
+      177.7
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      834.5,
+      204.4,
+      26.5,
+      175.3
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      829.4,
+      469.6,
+      22.2,
+      111.1
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      746.8,
+      400.4,
+      22.2,
+      133.3
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      664.2,
+      286.8,
+      22.2,
+      244.3
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      622.8,
+      263.3,
+      22.2,
+      244.3
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      586.8,
+      151.0,
+      22.2,
+      66.6
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      542.9,
+      105.2,
+      22.2,
+      266.6
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      457.5,
+      170.5,
+      26.5,
+      64.2
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      331.8,
+      143.2,
+      22.2,
+      199.9
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      321.8,
+      520.6,
+      22.2,
+      88.9
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      291.3,
+      119.7,
+      22.2,
+      133.3
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      240.6,
+      407.0,
+      22.2,
+      111.1
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      196.4,
+      494.5,
+      22.2,
+      66.6
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      164.8,
+      71.3,
+      22.2,
+      222.1
+     ],
+     "vertical": true,
+     "kind": "paren"
+    }
+   ]
+  },
+  {
+   "file": "syn-026.jpg",
+   "layout": "vertical",
+   "strip": false,
+   "fields": [
+    {
+     "rect": [
+      1114.0,
+      327.8,
+      25.6,
+      204.7
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      1068.1,
+      405.5,
+      30.6,
+      202.0
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      898.6,
+      581.9,
+      25.6,
+      76.8
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      814.3,
+      402.1,
+      25.6,
+      127.9
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      684.3,
+      274.5,
+      30.6,
+      202.0
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      684.0,
+      682.5,
+      25.6,
+      76.8
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      644.5,
+      247.2,
+      25.6,
+      127.9
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      642.7,
+      426.3,
+      25.6,
+      230.3
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      599.1,
+      605.1,
+      25.6,
+      76.8
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      559.0,
+      272.1,
+      25.6,
+      76.8
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      516.1,
+      246.2,
+      25.6,
+      153.5
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      430.1,
+      347.9,
+      25.6,
+      76.8
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      428.6,
+      527.0,
+      25.6,
+      76.8
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      344.7,
+      270.4,
+      25.6,
+      179.1
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      259.2,
+      218.6,
+      25.6,
+      281.4
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      216.3,
+      218.2,
+      25.6,
+      307.0
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      131.1,
+      268.7,
+      25.6,
+      127.9
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    }
+   ]
+  },
+  {
+   "file": "syn-027.jpg",
+   "layout": "horizontal",
+   "strip": false,
+   "fields": [
+    {
+     "rect": [
+      377.0,
+      227.5,
+      85.3,
+      28.4
+     ],
+     "vertical": false,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      746.7,
+      227.5,
+      85.3,
+      28.4
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      206.4,
+      349.2,
+      284.4,
+      28.4
+     ],
+     "vertical": false,
+     "kind": "shell"
+    },
+    {
+     "rect": [
+      237.0,
+      405.1,
+      137.8,
+      38.3
+     ],
+     "vertical": false,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      547.6,
+      410.0,
+      312.8,
+      28.4
+     ],
+     "vertical": false,
+     "kind": "underline"
+    },
+    {
+     "rect": [
+      433.9,
+      470.9,
+      284.4,
+      28.4
+     ],
+     "vertical": false,
+     "kind": "shell"
+    },
+    {
+     "rect": [
+      177.9,
+      653.5,
+      199.1,
+      28.4
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      604.5,
+      653.5,
+      255.9,
+      28.4
+     ],
+     "vertical": false,
+     "kind": "underline"
+    },
+    {
+     "rect": [
+      1002.6,
+      653.5,
+      113.8,
+      28.4
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      263.2,
+      714.3,
+      170.6,
+      28.4
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      746.7,
+      714.3,
+      227.5,
+      28.4
+     ],
+     "vertical": false,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      149.5,
+      775.2,
+      255.9,
+      28.4
+     ],
+     "vertical": false,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      433.9,
+      775.2,
+      284.4,
+      28.4
+     ],
+     "vertical": false,
+     "kind": "underline"
+    }
+   ]
+  },
+  {
+   "file": "syn-028.jpg",
+   "layout": "vertical",
+   "strip": true,
+   "fields": [
+    {
+     "rect": [
+      8.4,
+      190.1,
+      25.2,
+      100.8
+     ],
+     "vertical": true,
+     "kind": "kagi",
+     "optional": true
+    },
+    {
+     "rect": [
+      0.0,
+      720.7,
+      16.9,
+      24.3
+     ],
+     "vertical": true,
+     "kind": "kagi",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "file": "syn-029.jpg",
+   "layout": "horizontal",
+   "strip": true,
+   "fields": [
+    {
+     "rect": [
+      291.9,
+      81.8,
+      252.7,
+      31.6
+     ],
+     "vertical": false,
+     "kind": "kagi",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "file": "syn-030.jpg",
+   "layout": "vertical",
+   "strip": false,
+   "fields": [
+    {
+     "rect": [
+      687.1,
+      162.3,
+      19.1,
+      57.2
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      654.5,
+      199.4,
+      19.1,
+      57.2
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      616.2,
+      388.9,
+      19.1,
+      133.4
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      606.6,
+      674.5,
+      19.1,
+      209.6
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      575.4,
+      654.6,
+      19.1,
+      228.6
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      518.4,
+      500.4,
+      19.1,
+      133.4
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      513.6,
+      671.8,
+      19.1,
+      114.3
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      435.2,
+      116.7,
+      19.1,
+      133.4
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      416.0,
+      726.1,
+      19.1,
+      209.6
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      334.5,
+      342.4,
+      19.1,
+      95.3
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      327.1,
+      609.0,
+      19.1,
+      57.2
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      319.8,
+      837.5,
+      19.1,
+      95.3
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      303.8,
+      303.4,
+      19.1,
+      114.3
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      287.2,
+      874.7,
+      19.1,
+      95.3
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      227.3,
+      758.6,
+      19.1,
+      114.3
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      213.0,
+      186.3,
+      19.1,
+      95.3
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      140.7,
+      470.1,
+      19.1,
+      152.4
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      110.6,
+      392.9,
+      19.1,
+      209.6
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      80.8,
+      392.0,
+      19.1,
+      95.3
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      68.1,
+      830.1,
+      19.1,
+      76.2
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    }
+   ]
+  },
+  {
+   "file": "syn-031.jpg",
+   "layout": "horizontal",
+   "strip": false,
+   "fields": [
+    {
+     "rect": [
+      87.3,
+      68.2,
+      81.4,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      317.9,
+      61.8,
+      67.8,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "underline"
+    },
+    {
+     "rect": [
+      142.3,
+      91.3,
+      54.3,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      75.1,
+      116.5,
+      122.1,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "underline"
+    },
+    {
+     "rect": [
+      414.2,
+      106.9,
+      122.1,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "underline"
+    },
+    {
+     "rect": [
+      198.6,
+      162.1,
+      81.4,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      199.3,
+      186.2,
+      95.0,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      132.8,
+      236.8,
+      81.4,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      241.3,
+      233.9,
+      67.8,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      92.8,
+      261.6,
+      122.1,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      296.3,
+      256.3,
+      95.0,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      460.1,
+      249.7,
+      65.7,
+      18.2
+     ],
+     "vertical": false,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      297.0,
+      280.3,
+      108.6,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "shell"
+    },
+    {
+     "rect": [
+      217.4,
+      304.2,
+      133.5,
+      18.2
+     ],
+     "vertical": false,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      407.3,
+      299.4,
+      92.8,
+      18.2
+     ],
+     "vertical": false,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      217.0,
+      332.1,
+      40.7,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      95.6,
+      358.5,
+      135.7,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      462.9,
+      346.9,
+      52.1,
+      18.2
+     ],
+     "vertical": false,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      340.4,
+      377.0,
+      54.3,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      178.3,
+      404.9,
+      122.1,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      408.9,
+      398.7,
+      95.0,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      287.5,
+      426.8,
+      67.8,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "underline"
+    },
+    {
+     "rect": [
+      423.2,
+      422.2,
+      122.1,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "shell"
+    },
+    {
+     "rect": [
+      98.3,
+      456.7,
+      54.3,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      383.9,
+      472.7,
+      67.8,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      235.3,
+      500.9,
+      81.4,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      317.4,
+      523.1,
+      67.8,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      412.3,
+      519.2,
+      149.3,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "underline"
+    },
+    {
+     "rect": [
+      358.8,
+      546.4,
+      54.3,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      252.4,
+      622.4,
+      40.7,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "shell"
+    },
+    {
+     "rect": [
+      482.9,
+      615.7,
+      54.3,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      266.6,
+      645.5,
+      95.0,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "shell"
+    },
+    {
+     "rect": [
+      145.2,
+      673.2,
+      95.0,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      281.9,
+      667.1,
+      92.8,
+      18.2
+     ],
+     "vertical": false,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      418.9,
+      711.2,
+      133.5,
+      18.2
+     ],
+     "vertical": false,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      256.9,
+      740.4,
+      106.4,
+      18.2
+     ],
+     "vertical": false,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      134.4,
+      770.1,
+      135.7,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      297.2,
+      765.5,
+      135.7,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      257.2,
+      790.5,
+      162.8,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "underline"
+    },
+    {
+     "rect": [
+      190.0,
+      817.1,
+      135.7,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "shell"
+    },
+    {
+     "rect": [
+      461.3,
+      810.7,
+      40.7,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "shell"
+    },
+    {
+     "rect": [
+      313.5,
+      862.7,
+      95.0,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      300.6,
+      887.1,
+      108.6,
+      13.6
+     ],
+     "vertical": false,
+     "kind": "underline"
+    }
+   ]
+  },
+  {
+   "file": "syn-032.jpg",
+   "layout": "vertical",
+   "strip": false,
+   "fields": [
+    {
+     "rect": [
+      866.9,
+      307.1,
+      21.4,
+      64.2
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      855.3,
+      906.0,
+      21.4,
+      192.5
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      818.6,
+      798.4,
+      21.4,
+      192.5
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      786.2,
+      498.3,
+      21.4,
+      85.6
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      779.4,
+      756.3,
+      25.1,
+      147.0
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      750.5,
+      347.9,
+      21.4,
+      64.2
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      746.0,
+      434.8,
+      25.1,
+      189.8
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      743.4,
+      732.9,
+      21.4,
+      107.0
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      698.8,
+      1095.9,
+      21.4,
+      64.2
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      672.1,
+      389.3,
+      21.4,
+      128.4
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      558.7,
+      237.5,
+      21.4,
+      171.2
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      554.3,
+      494.2,
+      21.4,
+      149.8
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      550.0,
+      729.5,
+      21.4,
+      171.2
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      480.2,
+      343.2,
+      21.4,
+      107.0
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      475.6,
+      557.0,
+      21.4,
+      213.9
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      468.4,
+      963.5,
+      21.4,
+      213.9
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      442.3,
+      172.7,
+      25.1,
+      168.4
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      438.9,
+      386.6,
+      25.1,
+      125.6
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      438.1,
+      556.4,
+      21.4,
+      85.6
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      434.2,
+      748.9,
+      21.4,
+      149.8
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      401.1,
+      470.1,
+      21.4,
+      85.6
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      390.8,
+      1047.7,
+      21.4,
+      107.0
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      365.5,
+      212.8,
+      21.4,
+      256.7
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      354.5,
+      854.5,
+      21.4,
+      235.3
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      325.6,
+      319.1,
+      21.4,
+      192.5
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      208.1,
+      424.0,
+      21.4,
+      192.5
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      167.5,
+      573.0,
+      21.4,
+      128.4
+     ],
+     "vertical": true,
+     "kind": "paren"
+    }
+   ]
+  },
+  {
+   "file": "syn-033.jpg",
+   "layout": "vertical",
+   "strip": true,
+   "fields": [
+    {
+     "rect": [
+      47.3,
+      101.3,
+      6.7,
+      84.5
+     ],
+     "vertical": true,
+     "kind": "kagi",
+     "optional": true
+    },
+    {
+     "rect": [
+      40.3,
+      544.6,
+      13.7,
+      47.2
+     ],
+     "vertical": true,
+     "kind": "kagi",
+     "optional": true
+    },
+    {
+     "rect": [
+      2.7,
+      0.0,
+      25.0,
+      120.5
+     ],
+     "vertical": true,
+     "kind": "box",
+     "optional": true
+    },
+    {
+     "rect": [
+      0.5,
+      206.1,
+      21.1,
+      232.3
+     ],
+     "vertical": true,
+     "kind": "kagi",
+     "optional": true
+    },
+    {
+     "rect": [
+      0.0,
+      501.7,
+      17.7,
+      90.1
+     ],
+     "vertical": true,
+     "kind": "kagi",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "file": "syn-034.jpg",
+   "layout": "horizontal",
+   "strip": false,
+   "fields": [
+    {
+     "rect": [
+      405.1,
+      178.1,
+      218.9,
+      21.9
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      187.6,
+      222.9,
+      175.2,
+      21.9
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      406.4,
+      215.7,
+      131.4,
+      21.9
+     ],
+     "vertical": false,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      605.0,
+      205.0,
+      106.1,
+      29.5
+     ],
+     "vertical": false,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      123.3,
+      260.1,
+      240.8,
+      21.9
+     ],
+     "vertical": false,
+     "kind": "underline"
+    },
+    {
+     "rect": [
+      539.0,
+      245.6,
+      197.0,
+      21.9
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      759.5,
+      234.2,
+      171.8,
+      29.5
+     ],
+     "vertical": false,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      146.5,
+      298.1,
+      87.6,
+      21.9
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      452.8,
+      286.4,
+      109.5,
+      21.9
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      715.4,
+      276.4,
+      131.4,
+      21.9
+     ],
+     "vertical": false,
+     "kind": "shell"
+    },
+    {
+     "rect": [
+      147.8,
+      332.9,
+      153.3,
+      21.9
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      476.0,
+      321.6,
+      109.5,
+      21.9
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      214.8,
+      366.5,
+      153.3,
+      21.9
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      630.5,
+      352.8,
+      65.7,
+      21.9
+     ],
+     "vertical": false,
+     "kind": "shell"
+    },
+    {
+     "rect": [
+      238.0,
+      403.3,
+      65.7,
+      21.9
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      369.3,
+      396.0,
+      197.0,
+      21.9
+     ],
+     "vertical": false,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      828.8,
+      381.6,
+      65.7,
+      21.9
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      108.1,
+      444.1,
+      65.7,
+      21.9
+     ],
+     "vertical": false,
+     "kind": "shell"
+    },
+    {
+     "rect": [
+      742.6,
+      419.6,
+      131.4,
+      21.9
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      156.1,
+      507.9,
+      215.6,
+      29.5
+     ],
+     "vertical": false,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      592.0,
+      496.0,
+      197.0,
+      21.9
+     ],
+     "vertical": false,
+     "kind": "underline"
+    },
+    {
+     "rect": [
+      421.3,
+      571.8,
+      128.0,
+      29.5
+     ],
+     "vertical": false,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      554.9,
+      680.0,
+      65.7,
+      21.9
+     ],
+     "vertical": false,
+     "kind": "shell"
+    },
+    {
+     "rect": [
+      184.3,
+      728.9,
+      109.5,
+      21.9
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      468.7,
+      718.8,
+      87.6,
+      21.9
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      818.8,
+      706.0,
+      87.6,
+      21.9
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      470.0,
+      754.0,
+      131.4,
+      21.9
+     ],
+     "vertical": false,
+     "kind": "underline"
+    },
+    {
+     "rect": [
+      688.8,
+      745.6,
+      153.3,
+      21.9
+     ],
+     "vertical": false,
+     "kind": "shell"
+    },
+    {
+     "rect": [
+      166.3,
+      835.7,
+      218.9,
+      21.9
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      121.3,
+      876.5,
+      857.2,
+      48.8
+     ],
+     "vertical": false,
+     "kind": "sheet"
+    },
+    {
+     "rect": [
+      123.3,
+      928.7,
+      857.2,
+      48.8
+     ],
+     "vertical": false,
+     "kind": "sheet"
+    },
+    {
+     "rect": [
+      125.2,
+      980.9,
+      857.2,
+      48.8
+     ],
+     "vertical": false,
+     "kind": "sheet"
+    },
+    {
+     "rect": [
+      127.1,
+      1033.0,
+      857.2,
+      48.8
+     ],
+     "vertical": false,
+     "kind": "sheet"
+    },
+    {
+     "rect": [
+      129.0,
+      1085.2,
+      857.2,
+      48.8
+     ],
+     "vertical": false,
+     "kind": "sheet"
+    }
+   ]
+  },
+  {
+   "file": "syn-035.jpg",
+   "layout": "horizontal",
+   "strip": true,
+   "fields": [
+    {
+     "rect": [
+      0.0,
+      72.9,
+      86.8,
+      31.1
+     ],
+     "vertical": false,
+     "kind": "kagi",
+     "optional": true
+    },
+    {
+     "rect": [
+      242.3,
+      72.9,
+      124.4,
+      31.1
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      0.0,
+      125.6,
+      55.7,
+      29.1
+     ],
+     "vertical": false,
+     "kind": "paren",
+     "optional": true
+    },
+    {
+     "rect": [
+      211.2,
+      125.6,
+      186.6,
+      29.1
+     ],
+     "vertical": false,
+     "kind": "kagi",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "file": "syn-036.jpg",
+   "layout": "horizontal",
+   "strip": true,
+   "fields": [
+    {
+     "rect": [
+      258.2,
+      15.2,
+      232.4,
+      25.8
+     ],
+     "vertical": false,
+     "kind": "paren",
+     "optional": true
+    },
+    {
+     "rect": [
+      360.3,
+      59.3,
+      180.8,
+      23.1
+     ],
+     "vertical": false,
+     "kind": "underline",
+     "optional": true
+    },
+    {
+     "rect": [
+      594.6,
+      62.3,
+      101.7,
+      20.1
+     ],
+     "vertical": false,
+     "kind": "box",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "file": "syn-037.jpg",
+   "layout": "horizontal",
+   "strip": true,
+   "fields": [
+    {
+     "rect": [
+      0.0,
+      0.0,
+      85.4,
+      10.3
+     ],
+     "vertical": false,
+     "kind": "underline",
+     "optional": true
+    },
+    {
+     "rect": [
+      108.8,
+      0.0,
+      83.8,
+      14.2
+     ],
+     "vertical": false,
+     "kind": "box",
+     "optional": true
+    },
+    {
+     "rect": [
+      281.2,
+      0.0,
+      130.5,
+      10.3
+     ],
+     "vertical": false,
+     "kind": "kagi",
+     "optional": true
+    },
+    {
+     "rect": [
+      542.2,
+      0.0,
+      65.3,
+      10.3
+     ],
+     "vertical": false,
+     "kind": "kagi",
+     "optional": true
+    },
+    {
+     "rect": [
+      716.2,
+      0.0,
+      57.2,
+      10.3
+     ],
+     "vertical": false,
+     "kind": "shell",
+     "optional": true
+    },
+    {
+     "rect": [
+      150.7,
+      28.0,
+      65.3,
+      21.8
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      281.2,
+      28.0,
+      130.5,
+      21.8
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      128.9,
+      67.4,
+      108.8,
+      21.8
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      326.3,
+      63.6,
+      83.8,
+      29.4
+     ],
+     "vertical": false,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      0.0,
+      103.0,
+      40.3,
+      29.4
+     ],
+     "vertical": false,
+     "kind": "box",
+     "optional": true
+    },
+    {
+     "rect": [
+      346.4,
+      106.8,
+      87.0,
+      21.8
+     ],
+     "vertical": false,
+     "kind": "kagi",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "file": "syn-038.jpg",
+   "layout": "vertical",
+   "strip": false,
+   "fields": [
+    {
+     "rect": [
+      1156.6,
+      246.0,
+      21.0,
+      83.9
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      1123.5,
+      246.0,
+      21.0,
+      251.8
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      1123.5,
+      749.7,
+      21.0,
+      83.9
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      1090.4,
+      183.1,
+      21.0,
+      251.8
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      1090.4,
+      518.8,
+      21.0,
+      251.8
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      1057.4,
+      539.8,
+      21.0,
+      209.9
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      991.2,
+      141.1,
+      21.0,
+      230.8
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      958.2,
+      644.8,
+      21.0,
+      125.9
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      925.1,
+      351.0,
+      21.0,
+      104.9
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      892.0,
+      288.0,
+      21.0,
+      209.9
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      858.9,
+      162.1,
+      21.0,
+      125.9
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      858.9,
+      497.9,
+      21.0,
+      230.8
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      792.8,
+      330.0,
+      21.0,
+      167.9
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      759.7,
+      183.1,
+      21.0,
+      209.9
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      759.7,
+      665.7,
+      21.0,
+      146.9
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      693.6,
+      455.9,
+      21.0,
+      63.0
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      627.5,
+      183.1,
+      21.0,
+      167.9
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      627.5,
+      497.9,
+      21.0,
+      104.9
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      592.7,
+      478.3,
+      24.4,
+      81.0
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      594.4,
+      623.8,
+      21.0,
+      209.9
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      561.3,
+      309.0,
+      21.0,
+      104.9
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      561.3,
+      581.8,
+      21.0,
+      230.8
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      528.2,
+      539.8,
+      21.0,
+      83.9
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      495.2,
+      120.1,
+      21.0,
+      230.8
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      495.2,
+      497.9,
+      21.0,
+      63.0
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      495.2,
+      707.7,
+      21.0,
+      63.0
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      462.1,
+      162.1,
+      21.0,
+      188.9
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      396.0,
+      539.8,
+      21.0,
+      146.9
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      263.7,
+      539.8,
+      21.0,
+      104.9
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      230.6,
+      162.1,
+      21.0,
+      125.9
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      230.6,
+      476.9,
+      21.0,
+      146.9
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      197.5,
+      413.9,
+      21.0,
+      104.9
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      197.5,
+      707.7,
+      21.0,
+      83.9
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      131.4,
+      330.0,
+      21.0,
+      63.0
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      131.4,
+      707.7,
+      21.0,
+      125.9
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      98.3,
+      581.8,
+      21.0,
+      230.8
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      65.3,
+      225.0,
+      21.0,
+      125.9
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    }
+   ]
+  },
+  {
+   "file": "syn-039.jpg",
+   "layout": "vertical",
+   "strip": true,
+   "fields": [
+    {
+     "rect": [
+      64.1,
+      107.9,
+      26.5,
+      212.2
+     ],
+     "vertical": true,
+     "kind": "kagi",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "file": "syn-040.jpg",
+   "layout": "horizontal",
+   "strip": true,
+   "fields": [
+    {
+     "rect": [
+      494.0,
+      0.0,
+      6.0,
+      1.6
+     ],
+     "vertical": false,
+     "kind": "kagi",
+     "optional": true
+    },
+    {
+     "rect": [
+      60.0,
+      38.4,
+      186.0,
+      31.0
+     ],
+     "vertical": false,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      434.0,
+      32.7,
+      66.0,
+      42.5
+     ],
+     "vertical": false,
+     "kind": "box",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "file": "syn-041.jpg",
+   "layout": "vertical",
+   "strip": false,
+   "fields": [
+    {
+     "rect": [
+      884.4,
+      342.9,
+      18.5,
+      166.2
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      849.8,
+      545.2,
+      18.5,
+      147.7
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      843.4,
+      748.2,
+      18.5,
+      221.6
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      825.1,
+      378.3,
+      18.5,
+      110.8
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      820.5,
+      544.4,
+      18.5,
+      129.2
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      815.5,
+      693.5,
+      21.2,
+      107.9
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      788.6,
+      599.0,
+      18.5,
+      203.1
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      763.8,
+      415.0,
+      21.2,
+      107.9
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      731.1,
+      560.5,
+      18.5,
+      166.2
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      702.1,
+      541.3,
+      18.5,
+      166.2
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      697.2,
+      762.8,
+      18.5,
+      92.3
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      690.9,
+      947.3,
+      18.5,
+      203.1
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      671.1,
+      651.2,
+      18.5,
+      55.4
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      649.2,
+      355.1,
+      18.5,
+      73.9
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      641.9,
+      558.2,
+      18.5,
+      221.6
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      613.1,
+      538.9,
+      18.5,
+      203.1
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      602.4,
+      945.0,
+      18.5,
+      203.1
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      594.3,
+      205.9,
+      18.5,
+      55.4
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      590.2,
+      353.6,
+      18.5,
+      73.9
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      575.1,
+      851.9,
+      18.5,
+      221.6
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      562.1,
+      260.5,
+      18.5,
+      147.7
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      554.6,
+      518.9,
+      18.5,
+      203.1
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      545.6,
+      906.5,
+      18.5,
+      110.8
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      518.5,
+      813.5,
+      18.5,
+      110.8
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      512.7,
+      998.0,
+      18.5,
+      184.6
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      499.4,
+      352.7,
+      21.2,
+      144.9
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      482.7,
+      1052.6,
+      18.5,
+      110.8
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      458.6,
+      830.4,
+      18.5,
+      147.7
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      433.5,
+      626.5,
+      18.5,
+      221.6
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      423.5,
+      1088.0,
+      18.5,
+      55.4
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      377.4,
+      514.2,
+      18.5,
+      221.6
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      348.9,
+      531.9,
+      18.5,
+      110.8
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      289.2,
+      530.4,
+      18.5,
+      166.2
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      278.5,
+      918.0,
+      18.5,
+      203.1
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      267.2,
+      252.7,
+      18.5,
+      147.7
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      248.5,
+      935.6,
+      18.5,
+      203.1
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      234.6,
+      344.2,
+      18.5,
+      203.1
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      226.8,
+      639.6,
+      18.5,
+      203.1
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      220.0,
+      934.9,
+      18.5,
+      129.2
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      207.3,
+      251.2,
+      18.5,
+      221.6
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      195.7,
+      677.1,
+      21.2,
+      144.9
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      176.6,
+      342.7,
+      18.5,
+      129.2
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      168.5,
+      656.5,
+      18.5,
+      110.8
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      162.7,
+      896.4,
+      18.5,
+      73.9
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      147.2,
+      324.9,
+      21.2,
+      52.6
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      134.9,
+      821.8,
+      18.5,
+      92.3
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      130.5,
+      1006.4,
+      18.5,
+      55.4
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    }
+   ]
+  },
+  {
+   "file": "syn-042.jpg",
+   "layout": "vertical",
+   "strip": true,
+   "fields": [
+    {
+     "rect": [
+      35.9,
+      89.7,
+      29.9,
+      269.1
+     ],
+     "vertical": true,
+     "kind": "kagi",
+     "optional": true
+    },
+    {
+     "rect": [
+      35.9,
+      448.5,
+      29.9,
+      149.5
+     ],
+     "vertical": true,
+     "kind": "paren",
+     "optional": true
+    },
+    {
+     "rect": [
+      0.0,
+      508.3,
+      11.4,
+      149.5
+     ],
+     "vertical": true,
+     "kind": "kagi",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "file": "syn-043.jpg",
+   "layout": "vertical",
+   "strip": false,
+   "fields": [
+    {
+     "rect": [
+      914.5,
+      397.5,
+      29.5,
+      118.1
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      914.5,
+      1106.1,
+      29.5,
+      118.1
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      865.2,
+      338.4,
+      29.5,
+      265.7
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      865.2,
+      899.4,
+      29.5,
+      265.7
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      815.8,
+      249.9,
+      29.5,
+      265.7
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      815.8,
+      692.7,
+      29.5,
+      147.6
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      766.4,
+      692.7,
+      29.5,
+      147.6
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      717.0,
+      308.9,
+      29.5,
+      88.6
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      664.7,
+      310.4,
+      35.5,
+      115.2
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      667.6,
+      633.7,
+      29.5,
+      295.2
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      568.9,
+      427.0,
+      29.5,
+      147.6
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      519.5,
+      781.3,
+      29.5,
+      88.6
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      470.1,
+      663.2,
+      29.5,
+      236.2
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      420.8,
+      456.5,
+      29.5,
+      206.7
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      368.4,
+      192.3,
+      35.5,
+      203.8
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      371.4,
+      574.6,
+      29.5,
+      118.1
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      322.0,
+      397.5,
+      29.5,
+      354.3
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      272.6,
+      751.8,
+      29.5,
+      88.6
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      272.6,
+      958.5,
+      29.5,
+      88.6
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      223.2,
+      486.1,
+      29.5,
+      177.1
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    }
+   ]
+  },
+  {
+   "file": "syn-044.jpg",
+   "layout": "vertical",
+   "strip": false,
+   "fields": [
+    {
+     "rect": [
+      695.3,
+      519.2,
+      25.1,
+      150.8
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      652.8,
+      798.5,
+      28.9,
+      172.1
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      549.5,
+      346.6,
+      25.1,
+      175.9
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      554.2,
+      597.8,
+      25.1,
+      75.4
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      448.5,
+      97.5,
+      25.1,
+      125.7
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      456.6,
+      399.0,
+      25.1,
+      226.2
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      357.0,
+      149.9,
+      25.1,
+      301.6
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      306.7,
+      125.9,
+      25.1,
+      100.5
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      260.8,
+      177.3,
+      25.1,
+      125.7
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      212.6,
+      77.8,
+      25.1,
+      251.3
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      220.5,
+      454.7,
+      25.1,
+      175.9
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      69.3,
+      133.3,
+      28.9,
+      197.3
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      82.3,
+      686.0,
+      28.9,
+      222.4
+     ],
+     "vertical": true,
+     "kind": "box"
+    }
+   ]
+  },
+  {
+   "file": "syn-045.jpg",
+   "layout": "horizontal",
+   "strip": true,
+   "fields": [
+    {
+     "rect": [
+      172.9,
+      0.0,
+      250.0,
+      22.9
+     ],
+     "vertical": false,
+     "kind": "underline",
+     "optional": true
+    },
+    {
+     "rect": [
+      198.9,
+      47.7,
+      225.0,
+      25.0
+     ],
+     "vertical": false,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      25.0,
+      102.5,
+      100.0,
+      0.5
+     ],
+     "vertical": false,
+     "kind": "kagi",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "file": "syn-046.jpg",
+   "layout": "horizontal",
+   "strip": true,
+   "fields": [
+    {
+     "rect": [
+      237.0,
+      22.2,
+      78.0,
+      26.0
+     ],
+     "vertical": false,
+     "kind": "kagi",
+     "optional": true
+    },
+    {
+     "rect": [
+      133.0,
+      77.3,
+      104.0,
+      26.0
+     ],
+     "vertical": false,
+     "kind": "underline",
+     "optional": true
+    },
+    {
+     "rect": [
+      367.0,
+      77.3,
+      182.0,
+      26.0
+     ],
+     "vertical": false,
+     "kind": "kagi",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "file": "syn-047.jpg",
+   "layout": "vertical",
+   "strip": false,
+   "fields": [
+    {
+     "rect": [
+      1379.9,
+      341.7,
+      32.3,
+      226.4
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      1368.4,
+      664.9,
+      32.3,
+      226.4
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      1327.9,
+      276.7,
+      38.8,
+      93.8
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      1281.2,
+      176.2,
+      32.3,
+      97.0
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      1270.2,
+      337.8,
+      32.3,
+      388.2
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      1220.8,
+      238.9,
+      32.3,
+      355.8
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      1118.3,
+      107.4,
+      38.8,
+      190.9
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      994.5,
+      683.9,
+      32.3,
+      161.7
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      941.7,
+      682.0,
+      32.3,
+      129.4
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      841.8,
+      387.2,
+      32.3,
+      323.5
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      735.0,
+      415.7,
+      32.3,
+      258.8
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      693.7,
+      122.9,
+      32.3,
+      161.7
+     ],
+     "vertical": true,
+     "kind": "paren"
+    },
+    {
+     "rect": [
+      681.6,
+      478.5,
+      32.3,
+      129.4
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      569.0,
+      571.6,
+      32.3,
+      258.8
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      526.8,
+      215.8,
+      38.8,
+      158.5
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      407.0,
+      630.6,
+      32.3,
+      226.4
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      372.1,
+      143.8,
+      32.3,
+      161.7
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      317.5,
+      174.2,
+      32.3,
+      161.7
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      297.9,
+      723.8,
+      32.3,
+      161.7
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      247.0,
+      529.5,
+      38.8,
+      223.2
+     ],
+     "vertical": true,
+     "kind": "box"
+    },
+    {
+     "rect": [
+      208.4,
+      202.7,
+      32.3,
+      226.4
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    },
+    {
+     "rect": [
+      153.8,
+      168.4,
+      32.3,
+      355.8
+     ],
+     "vertical": true,
+     "kind": "kagi"
+    }
+   ]
+  }
+ ]
+}

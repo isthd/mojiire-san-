@@ -11,7 +11,9 @@
     "preview": "vite preview",
     "deploy": "node scripts/deploy.mjs",
     "test": "vitest run",
-    "typecheck": "tsc -b"
+    "typecheck": "tsc -b",
+    "eval:fields": "vitest run --config datasets/answer-fields/vitest.config.ts",
+    "dataset:fields": "python3 datasets/answer-fields/generate.py"
   },
   "dependencies": {
     "@tesseract.js-data/eng": "^1.0.0",
@@ -35,6 +37,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
     "gh-pages": "^6.3.0",
+    "jpeg-js": "^0.4.4",
     "tailwindcss": "^4.3.3",
     "typescript": "^7.0.2",
     "vite": "^8.3.4",

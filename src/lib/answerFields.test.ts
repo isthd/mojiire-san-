@@ -206,6 +206,64 @@ describe('detectAnswerFields（かっこ）', () => {
   });
 });
 
+describe('detectAnswerFields（かぎかっこ）', () => {
+  /** 縦書きの﹁（open）・﹂。足の短い ⊓ 形（教科書の書体） */
+  function vKagi(img: GrayImage, x: number, y: number, len: number, open: boolean, t = 3) {
+    const leg = Math.round(len * 0.3);
+    fill(img, x, y, len, t);
+    fill(img, x, open ? y : y - leg + t, t, leg);
+    fill(img, x + len - t, open ? y : y - leg + t, t, leg);
+  }
+  /** 横書きの「（open：左の縦棒と上の端から右への足）・」（右の縦棒と下の端から左への足） */
+  function hKagi(img: GrayImage, x: number, y: number, len: number, open: boolean, t = 3) {
+    const leg = Math.round(len * 0.45);
+    fill(img, x, y, t, len);
+    if (open) fill(img, x, y, leg, t);
+    else fill(img, x - leg + t, y + len - t, leg, t);
+  }
+
+  it('縦書きの「①　　」を、番号の後ろからの縦向きの回答欄として検出する', () => {
+    const img = blank(400, 800);
+    vKagi(img, 200, 100, 30, true);
+    // ①（丸と中の縦棒）
+    for (let k = 0; k < 360; k += 2) {
+      const a = (k * Math.PI) / 180;
+      fill(img, Math.round(214 + 14 * Math.cos(a)), Math.round(127 + 14 * Math.sin(a)), 2, 2);
+    }
+    fill(img, 214, 119, 3, 16);
+    vKagi(img, 200, 500, 30, false);
+    const fields = detectAnswerFields(img);
+    expect(fields).toHaveLength(1);
+    const f = fields[0];
+    expect(f.kind).toBe('bracket');
+    expect(f.vertical).toBe(true);
+    expect(f.y).toBeGreaterThan(142);
+    expect(f.y + f.height).toBeLessThanOrEqual(501);
+    expect(f.height).toBeGreaterThan(300);
+  });
+
+  it('横書きの「　」を回答欄として検出し、﹁の横棒を下線と間違えない', () => {
+    const img = blank(800, 400);
+    hKagi(img, 100, 100, 30, true);
+    hKagi(img, 400, 100, 30, false);
+    vKagi(img, 600, 200, 30, true); // 組にならない﹁（閉じかっこが写っていない）
+    const fields = detectAnswerFields(img);
+    expect(fields).toHaveLength(1);
+    expect(fields[0].kind).toBe('bracket');
+    expect(fields[0].vertical).toBe(false);
+    expect(fields[0].x).toBeGreaterThan(102);
+    expect(fields[0].x + fields[0].width).toBeLessThanOrEqual(401);
+  });
+
+  it('文字の入った「　」（会話・引用）は回答欄にしない', () => {
+    const img = blank(800, 400);
+    hKagi(img, 100, 100, 30, true);
+    for (let i = 0; i < 6; i++) fill(img, 120 + i * 40, 104, 28, 24); // 文字
+    hKagi(img, 370, 100, 30, false);
+    expect(detectAnswerFields(img)).toEqual([]);
+  });
+});
+
 describe('detectAnswerFields（改行された欄）', () => {
   /** 片側だけ縦線で閉じた枠（open: 開いている側） */
   function openBox(img: GrayImage, x: number, y: number, w: number, h: number, open: 'left' | 'right' | 'top' | 'bottom') {

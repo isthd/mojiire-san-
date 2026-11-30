@@ -569,6 +569,13 @@ function detectUpright(img: GrayImage, ink: Uint8Array): AnswerField[] {
     fields.push({ ...p.first, kind: 'box', vertical: p.vertical, next: p.second });
   }
   const taken = (f: AnswerField) => fields.some((b) => overlaps(f, b, 2) || (!!b.next && overlaps(f, b.next, 2)));
+  // かっこの形の字（「」﹁﹂（）など）。﹁ の横棒などを下線と間違えないように先に探す
+  const brackets = detectBrackets(ink, w, h, inkIn);
+  // かっこの欄は形がはっきりしているので、下線より先に決める
+  for (const f of brackets.fields) {
+    if (taken(f)) continue;
+    fields.push(f);
+  }
 
   // ===== 下線だけの欄 =====
   const minLen = Math.max(minH * 1.5, long * 0.04);
@@ -588,23 +595,35 @@ function detectUpright(img: GrayImage, ink: Uint8Array): AnswerField[] {
     const parallel = (y0: number, y1: number) =>
       y1 > y0 && rectSum(hSum, w, c.x0, Math.max(0, y0), c.x1 + 1, Math.min(h, y1)) > lw * 0.5;
     if (parallel(c.y0 - near, c.y0 - 1) || parallel(c.y1 + 2, c.y1 + 1 + near)) continue;
-    const ah = Math.round(Math.min(Math.max(lw * 0.3, long * 0.018), long * 0.035));
+    let ah = Math.round(Math.min(Math.max(lw * 0.3, long * 0.018), long * 0.035));
+    const pad = Math.max(2, Math.round(ah * 0.1));
+    // 上の行の欄（かっこの欄など）にかからないように
+    for (const f of fields) {
+      if (f.x < c.x1 - gap && c.x0 + gap < f.x + f.width && f.y + f.height <= c.y0) ah = Math.min(ah, c.y0 - Math.ceil(f.y + f.height) - 2);
+    }
+    // 行間がせまいときは、上の行の文字の手前まで（すぐ上に文字があれば傍線）
+    for (let yy = c.y0 - pad - 1; yy >= Math.max(0, c.y0 - ah); yy--) {
+      if (inkIn(c.x0, yy, c.x1 + 1, yy + 1) > lw * 0.03) {
+        ah = c.y0 - yy - 1;
+        break;
+      }
+    }
+    if (ah < Math.max(8, long * 0.009)) continue;
+    // すぐ下にも文字がある線は、並んだ字の横画（「生活の中で」の上の画がつながったもの）
+    const below = Math.max(3, Math.round(ah * 0.12));
+    if (c.y1 + 2 + below <= h && inkIn(c.x0, c.y1 + 2, c.x1 + 1, c.y1 + 2 + below) > lw * below * 0.03) continue;
     const y0 = c.y0 - ah;
     if (y0 < 0) continue;
-    const pad = Math.max(2, Math.round(ah * 0.1));
     const area = lw * (ah - pad);
     if (inkIn(c.x0, y0, c.x1 + 1, c.y0 - pad) > area * 0.006) continue; // 線の上に文字がある（傍線など）
+    // かぎかっこの横棒
+    if (brackets.glyphs.some((g) => c.x0 + gap >= g.x - 2 && c.x1 - gap <= g.x + g.width + 2 && c.y0 >= g.y - 2 && c.y1 <= g.y + g.height + 2)) continue;
     // 延ばした分を除いた、元の線の長さ
     const f: AnswerField = { x: c.x0 + gap, y: y0, width: lw - gap * 2, height: ah, kind: 'underline', vertical: false };
     if (taken(f)) continue;
     fields.push(f);
   }
 
-  // ===== かっこの欄 =====
-  for (const f of detectBrackets(ink, w, h, inkIn)) {
-    if (taken(f)) continue;
-    fields.push(f);
-  }
 
   // 上から下、左から右の順
   const rowTol = long * 0.01;
@@ -776,12 +795,61 @@ function bracketSide(c: Component, labels: Int32Array, id: number, w: number, al
   const m1 = Math.round(n * 0.65);
   const need = Math.max(2, span * 0.4);
   // 開きかっこ：端の外側の縁が中央より大きく張り出し、中央は内側の縁が 0 の近く
-  const openTop = most(hi, 0, e, 1) - avg(hi, m0, m1);
-  const openBot = most(hi, n - e, n, 1) - avg(hi, m0, m1);
-  if (openTop >= need && openBot >= need && avg(lo, m0, m1) <= span * 0.35) return 'open';
-  const closeTop = avg(lo, m0, m1) - most(lo, 0, e, -1);
-  const closeBot = avg(lo, m0, m1) - most(lo, n - e, n, -1);
-  if (closeTop >= need && closeBot >= need && span - 1 - avg(hi, m0, m1) <= span * 0.35) return 'close';
+  if (n >= span * 1.8) {
+    const openTop = most(hi, 0, e, 1) - avg(hi, m0, m1);
+    const openBot = most(hi, n - e, n, 1) - avg(hi, m0, m1);
+    if (openTop >= need && openBot >= need && avg(lo, m0, m1) <= span * 0.35) return 'open';
+    const closeTop = avg(lo, m0, m1) - most(lo, 0, e, -1);
+    const closeBot = avg(lo, m0, m1) - most(lo, n - e, n, -1);
+    if (closeTop >= need && closeBot >= need && span - 1 - avg(hi, m0, m1) <= span * 0.35) return 'close';
+  }
+  return kagiSide(n, span, lo, hi, avg, most, along);
+}
+
+/**
+ * かぎかっこの形か。まっすぐな棒（太さ方向の片側の際）と、端から反対側へのびる足でできている。
+ *  横書き（along='y'）：「 は左の縦棒＋上の端から右への足、」 は右の縦棒＋下の端から左への足。
+ *  縦書き（along='x'）：﹁ は上の横棒＋右の端から下への足、﹂ は下の横棒＋左の端から上への足。
+ *  教科書の書体に多い、両端に短い足のある形（⊓・⊔）も受け付ける
+ */
+function kagiSide(
+  n: number,
+  span: number,
+  lo: Float64Array,
+  hi: Float64Array,
+  avg: (arr: Float64Array, a: number, b: number) => number,
+  most: (arr: Float64Array, a: number, b: number, sign: 1 | -1) => number,
+  along: 'x' | 'y',
+): Side | null {
+  const e = Math.max(1, Math.round(n * 0.15));
+  const m0 = Math.round(n * 0.3);
+  const m1 = Math.round(n * 0.7);
+  // 棒の太さ（中央の部分の、太さ方向の幅の中央値）
+  const widths: number[] = [];
+  for (let k = m0; k < m1; k++) if (hi[k] >= 0) widths.push(hi[k] - lo[k] + 1);
+  if (!widths.length) return null;
+  widths.sort((p, q) => p - q);
+  const thick = widths[widths.length >> 1];
+  // 足が棒より十分長い（ただの太い線ではない）。小さく写った「 は足が1〜2画素しかない
+  if (span - thick < (span <= 4 ? 1 : Math.max(2, thick * 0.5))) return null;
+  if (thick > Math.max(3, span * 0.5)) return null;
+  // 棒はまっすぐ（中央で太さ方向にぶれない。「3」「ヨ」のような途中の横画もない）
+  if (widths[widths.length - 1] > thick * 1.6 + 1) return null;
+  const leg = (span - 1) * 0.7; // 足の先（太さ方向の位置。0 始まり）
+  const lowBar = avg(lo, m0, m1) <= Math.max(1, span * 0.2);
+  const highBar = span - 1 - avg(hi, m0, m1) <= Math.max(1, span * 0.2);
+  if (lowBar === highBar) return null;
+  if (lowBar) {
+    const atStart = most(hi, 0, e, 1) >= leg;
+    const atEnd = most(hi, n - e, n, 1) >= leg;
+    if (atStart && atEnd) return 'open';
+    if (along === 'y' ? atStart && !atEnd : atEnd && !atStart) return 'open';
+    return null;
+  }
+  const atStart = span - 1 - most(lo, 0, e, -1) >= leg;
+  const atEnd = span - 1 - most(lo, n - e, n, -1) >= leg;
+  if (atStart && atEnd) return 'close';
+  if (along === 'y' ? atEnd && !atStart : atStart && !atEnd) return 'close';
   return null;
 }
 
@@ -791,13 +859,15 @@ function detectBrackets(
   w: number,
   h: number,
   inkIn: (x0: number, y0: number, x1: number, y1: number) => number,
-): AnswerField[] {
+): { fields: AnswerField[]; glyphs: Rect[] } {
   const long = Math.max(w, h);
   const labels = new Int32Array(w * h);
   const comps = components(ink, w, h, 1, true, labels);
-  const minLen = Math.max(10, Math.round(long * 0.01));
+  // かぎかっこは文字1つより小さいことが多いので、短いものも候補にする（組になる閉じかっこと、間の空白で確かめる）
+  const minLen = Math.max(7, Math.round(long * 0.006));
   const maxLen = long * 0.3;
   const out: AnswerField[] = [];
+  const glyphs: Rect[] = [];
   for (const along of ['y', 'x'] as const) {
     // along='y'：横書き（左右のかっこ）、along='x'：縦書き（上下のかっこ）
     const len = (c: Component) => (along === 'y' ? c.y1 - c.y0 + 1 : c.x1 - c.x0 + 1);
@@ -811,23 +881,30 @@ function detectBrackets(
     comps.forEach((c, i) => {
       const l = len(c);
       const t = thick(c);
-      if (l < minLen || l > maxLen || t < 2 || l < t * 1.8) return;
+      // 丸かっこは細長い。かぎかっこは足が長いと太さに近い長さになる（bracketSide で形ごとに確かめる）
+      if (l < minLen || l > maxLen || t < 2 || l < t * 1.2) return;
       const side = bracketSide(c, labels, i + 1, w, along);
       if (side === 'open') opens.push(c);
       else if (side === 'close') closes.push(c);
+      if (side) glyphs.push({ x: c.x0, y: c.y0, width: c.x1 - c.x0 + 1, height: c.y1 - c.y0 + 1 });
     });
     closes.sort((p, q) => b0(p) - b0(q));
     for (const o of opens) {
       const lo = len(o);
       // 同じ行（列）で、右（下）にあるいちばん近い閉じかっこ
-      const cl = closes.find((c) => {
+      const cands = closes.filter((c) => {
         if (b0(c) <= b1(o)) return false;
         const lc = len(c);
         if (lc < lo * 0.6 || lc > lo * 1.6) return false;
         const ov = Math.min(a1(o), a1(c)) - Math.max(a0(o), a0(c)) + 1;
-        return ov >= Math.max(lo, lc) * 0.6;
+        // 縦書きの﹁﹂は、字形によって左右に少しずれる
+        return ov >= Math.max(lo, lc) * 0.45;
       });
+      let cl = cands[0];
       if (!cl) continue;
+      // すぐ後ろの閉じかっこに見えるものが、番号の字（「3」など）のことがある。そのときは次の閉じかっこと組にする
+      if (cands[1] && b0(cl) - b1(o) - 1 < (lo + len(cl)) * 0.6 && !opens.some((p) => p !== o && b0(p) > b1(o) && b1(p) < b0(cands[1]) && overlapAlong(p, o)))
+        cl = cands[1];
       const size = (lo + len(cl)) / 2;
       const gap = b0(cl) - b1(o) - 1;
       // 「(1)」のような番号のかっこは除く
@@ -842,13 +919,28 @@ function detectBrackets(
       const j0 = s0 + pad;
       const j1 = s1 - pad;
       if (i1 - i0 < 3 || j1 - j0 < 3) continue;
-      const total = along === 'y' ? inkIn(i0, j0, i1, j1) : inkIn(j0, i0, j1, i1);
-      if (total > (i1 - i0) * (j1 - j0) * 0.008) continue; // 文字が書かれている
-      const g0 = b1(o) + 1;
+      const ink = (p: number, q: number) => (along === 'y' ? inkIn(p, j0, q, j1) : inkIn(j0, p, j1, q));
+      const area = (i1 - i0) * (j1 - j0);
+      let g0 = b1(o) + 1;
+      if (ink(i0, i1) > area * 0.008) {
+        // 先頭に番号（「①　　」「（ア　　）」など）があれば、その後ろから。ほかに文字があれば記入済み
+        let cut = -1;
+        const limit = Math.min(i0 + size * 2.2, i0 + (i1 - i0) * 0.5);
+        for (let p = i0 + Math.round(size * 0.4); p <= limit; p++) {
+          if (ink(p, i1) <= (i1 - p) * (j1 - j0) * 0.004) {
+            cut = p;
+            break;
+          }
+        }
+        if (cut < 0) continue;
+        g0 = cut + Math.max(2, Math.round(size * 0.15));
+        if (b0(cl) - g0 < size * 1.5) continue; // 番号のあとの空白が短い（「①」だけのかっこ）
+      }
+      const fieldLen = b0(cl) - g0;
       out.push(
         along === 'y'
-          ? { x: g0, y: s0, width: gap, height: s1 - s0, kind: 'bracket', vertical: false }
-          : { x: s0, y: g0, width: s1 - s0, height: gap, kind: 'bracket', vertical: true },
+          ? { x: g0, y: s0, width: fieldLen, height: s1 - s0, kind: 'bracket', vertical: false }
+          : { x: s0, y: g0, width: s1 - s0, height: fieldLen, kind: 'bracket', vertical: true },
       );
     }
 
@@ -856,5 +948,5 @@ function detectBrackets(
       return Math.min(a1(p), a1(q)) - Math.max(a0(p), a0(q)) + 1 >= Math.min(len(p), len(q)) * 0.6;
     }
   }
-  return out;
+  return { fields: out, glyphs };
 }
