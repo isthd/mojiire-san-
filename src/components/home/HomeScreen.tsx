@@ -16,6 +16,7 @@ import {
   FolderOpen,
   FolderOutput,
   FolderPlus,
+  FolderSync,
   Image as ImageIcon,
   ImagePlus,
   Inbox,
@@ -56,9 +57,11 @@ import {
   renameFolder,
 } from '../../storage/folderRepo';
 import { canPickDirectory, pickDirectory } from '../../storage/fsAccess';
-import { ACCEPT_ATTR, importImageFiles, pickImageFiles } from '../../storage/imageImport';
+import { ACCEPT_ATTR, pickImageFiles } from '../../storage/imageImport';
+import { useInbox } from '../../storage/inbox';
+import { importPrint } from '../../storage/printImport';
 import { fromDirectory, fromDrop, fromFileList, supportsDirectoryInput } from '../../storage/inputFiles';
-import { autoSortImportedPages, canReadImages, readPageLines, readPrint, summarize } from '../../storage/printReader';
+import { canReadImages, readPageLines, summarize } from '../../storage/printReader';
 import { importFiles, type InputFile, type SaveTarget } from '../../storage/projectFolder';
 import {
   backfillWrittenPages,
@@ -80,6 +83,7 @@ import { HomeButton, ProgressBar, SubjectBadge, Thumbnail } from './HomeParts';
 import { MoveDialog } from './MoveDialog';
 import { OrganizeDialog, type OrganizeMode } from './OrganizeDialog';
 import { DRAG_TYPE, ProjectCard } from './ProjectCard';
+import { InboxDialog, InboxStatusLine } from './InboxDialog';
 import { SaveToFolderDialog } from './SaveToFolderDialog';
 import { TemplateDialog } from './TemplateDialog';
 import { LetterPaper } from '../icons/LetterPaper';
@@ -249,6 +253,7 @@ export function HomeScreen({ onOpen, onSwitchDesign }: { onOpen: (id: string) =>
   const [renameFolderTarget, setRenameFolderTarget] = useState<Folder | null>(null);
   const [deleteFolderTarget, setDeleteFolderTarget] = useState<Folder | null>(null);
   const [importMenu, setImportMenu] = useState(false);
+  const [inboxOpen, setInboxOpen] = useState(false);
   const imageInput = useRef<HTMLInputElement>(null);
   const cameraInput = useRef<HTMLInputElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
@@ -295,6 +300,11 @@ export function HomeScreen({ onOpen, onSwitchDesign }: { onOpen: (id: string) =>
   useEffect(() => {
     void refresh();
   }, [refresh]);
+  // 受け取りフォルダから新しいプリントを取り込んだら一覧を読み直す
+  const inboxRevision = useInbox((st) => st.revision);
+  useEffect(() => {
+    if (inboxRevision) void refresh();
+  }, [inboxRevision, refresh]);
 
   // 削除されたフォルダを表示していたら「すべて」に戻す
   useEffect(() => {
@@ -425,38 +435,17 @@ export function HomeScreen({ onOpen, onSwitchDesign }: { onOpen: (id: string) =>
     try {
       const base = files[0].name.replace(/\.[^.]+$/, '');
       const name = isGenericFileName(base) ? defaultName() : base;
-      const meta = await createProject(name, undefined, targetFolderId, tabSubject ? { subject: tabSubject } : {});
-      const imported = await importImageFiles(meta.id, files, (p) => setBusy(p.message));
-      const { failed } = imported;
-      if (!imported.pages.length) {
+      const r = await importPrint(files, { name, folderId: targetFolderId, subject: tabSubject, onBusy: setBusy });
+      if (!r.meta) {
         // 1枚も読み込めなかった場合は空のプロジェクトを残さない
-        await deleteProject(meta.id);
-        toast(`画像を読み込めませんでした：${failed.join('、')}（PNG・JPEG・WebP・PDF に対応）`, 'error');
+        toast(`画像を読み込めませんでした：${r.failed.join('、')}（PNG・JPEG・WebP・PDF に対応）`, 'error');
         return;
       }
-      // 写真を何枚も読み込んだときは、印刷されたページ番号の順に並べる
-      const { pages, sorted } = await autoSortImportedPages(files, imported.pages, (d, t) =>
-        setBusy(d < t ? `ページ番号を読み取り中… ${d + 1}/${t}` : 'ページ番号を読み取り中…'),
-      );
-      if (sorted) toast('ページ番号の順に並べ替えました');
-      await saveDocument(meta.id, { pages });
-      // 一覧ですぐ見えるよう、1ページ目のサムネイルを作っておく（切り抜き・補正後は編集画面で作り直される）
-      await updateThumbnail(meta.id, { pages });
-      if (failed.length) toast(`読み込めなかったファイルがあります：${failed.join('、')}`, 'error');
-
-      // プリントの文字を読み取って、名前と教科をつける（読み取れなければ従来どおりの名前で未分類）
-      setBusy('プリントを読み取り中…（初回は準備に少し時間がかかります）');
-      const reading = await readPrint(files, pages);
-      const patch: Partial<ProjectMeta> = { ocrText: reading?.text ?? '' };
-      if (reading?.title) {
-        patch.name = reading.title;
-        patch.autoNamed = true;
-      }
-      if (!tabSubject && reading?.subject) patch.subject = reading.subject;
-      await updateProjectMeta(meta.id, patch);
-      if (patch.autoNamed) toast(`「${patch.name}」と名前をつけました${patch.subject ? `（${patch.subject}）` : ''}`);
-      else if (patch.subject) toast(`教科を「${patch.subject}」にしました`);
-      onOpen(meta.id);
+      if (r.sorted) toast('ページ番号の順に並べ替えました');
+      if (r.failed.length) toast(`読み込めなかったファイルがあります：${r.failed.join('、')}`, 'error');
+      if (r.autoNamed) toast(`「${r.meta.name}」と名前をつけました${r.subject ? `（${r.subject}）` : ''}`);
+      else if (r.subject) toast(`教科を「${r.subject}」にしました`);
+      onOpen(r.meta.id);
     } catch (e) {
       console.error(e);
       toast('読み込みに失敗しました', 'error');
@@ -848,9 +837,30 @@ export function HomeScreen({ onOpen, onSwitchDesign }: { onOpen: (id: string) =>
                       </span>
                     </span>
                   </button>
+                  <button
+                    type="button"
+                    className="tap flex min-h-11 w-full items-start gap-3 border-t border-neutral-100 px-4 py-2.5 text-left hover:bg-neutral-100"
+                    onClick={() => {
+                      setImportMenu(false);
+                      setInboxOpen(true);
+                    }}
+                  >
+                    <FolderSync size={19} className="mt-0.5 shrink-0" style={{ color: HOME.primary }} aria-hidden />
+                    <span>
+                      <span className="block text-[15px]">受け取りフォルダ（自動で取り込む）</span>
+                      <span className="block text-[12px]" style={{ color: HOME.muted }}>
+                        iCloud Drive などのフォルダに入れたプリントを自動で取り込む
+                      </span>
+                    </span>
+                  </button>
                 </div>
               )}
             </div>
+            <InboxStatusLine
+              onOpen={() => setInboxOpen(true)}
+              className="tap -ml-1 flex min-h-9 max-w-full items-center gap-1.5 rounded-lg px-1 text-left text-[13px]"
+              style={{ color: `rgb(255 255 255 / ${HOME.primarySubAlpha})` }}
+            />
           </section>
 
           {/* 続きから（書き込み中のものを最大3件） */}
@@ -1362,6 +1372,7 @@ export function HomeScreen({ onOpen, onSwitchDesign }: { onOpen: (id: string) =>
         onClose={() => setOrganizeMode(null)}
       />
       <TemplateDialog open={templateOpen} onClose={() => setTemplateOpen(false)} onCreate={(o) => void createFromTemplate(o)} />
+      <InboxDialog open={inboxOpen} onClose={() => setInboxOpen(false)} />
       <SaveToFolderDialog
         target={saveTarget}
         onClose={() => {

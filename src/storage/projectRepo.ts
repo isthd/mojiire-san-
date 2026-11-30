@@ -4,6 +4,26 @@ import { uid } from '../lib/id';
 import { pageImageIds, remapPageImages, type Page, type ProjectDoc, type ProjectMeta } from '../types/model';
 import { getDB, type SavedHistory, type StoredDocument, type StoredImage } from './db';
 
+export type ProjectChange = 'document' | 'meta' | 'delete';
+type ChangeListener = (projectId: string, change: ProjectChange) => void;
+const listeners = new Set<ChangeListener>();
+
+/** プロジェクトが保存・変更・削除されたら知らせる（受け取りフォルダへの自動の上書きに使う）。解除する関数を返す */
+export function onProjectChange(cb: ChangeListener): () => void {
+  listeners.add(cb);
+  return () => listeners.delete(cb);
+}
+
+function emit(projectId: string, change: ProjectChange): void {
+  for (const cb of listeners) {
+    try {
+      cb(projectId, change);
+    } catch (e) {
+      console.warn('project change listener failed', e);
+    }
+  }
+}
+
 export async function listProjects(): Promise<ProjectMeta[]> {
   const db = await getDB();
   const all = await db.getAll('projects');
@@ -65,6 +85,7 @@ export async function saveDocument(projectId: string, doc: ProjectDoc, history?:
     writtenPages: countWrittenPages(doc),
   });
   await tx.done;
+  emit(projectId, 'document');
 }
 
 /**
@@ -90,6 +111,7 @@ export async function updateProjectMeta(id: string, patch: Partial<Omit<ProjectM
   const meta = await tx.store.get(id);
   if (meta) await tx.store.put({ ...meta, ...patch });
   await tx.done;
+  if (meta) emit(id, 'meta');
 }
 
 export async function deleteProject(id: string): Promise<void> {
@@ -104,6 +126,7 @@ export async function deleteProject(id: string): Promise<void> {
     cursor = await cursor.continue();
   }
   await tx.done;
+  emit(id, 'delete');
 }
 
 export async function duplicateProject(id: string, newName: string): Promise<ProjectMeta | null> {

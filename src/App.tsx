@@ -5,6 +5,7 @@ import { HomeScreen } from './components/home/HomeScreen';
 import { HowToVideoDialog } from './components/ui/HowToVideoDialog';
 import { NewsDialog } from './components/ui/NewsDialog';
 import { Toasts } from './components/ui/Overlays';
+import { initInbox } from './storage/inbox';
 import { useSettings } from './store/settingsStore';
 
 /** #/p/<projectId> で編集画面（再読み込みしても同じプロジェクトを開く） */
@@ -18,6 +19,11 @@ export default function App() {
   const largeUI = useSettings((s) => s.app.largeUI);
   const homeDesign = useSettings((s) => s.app.homeDesign);
   const setApp = useSettings((s) => s.setApp);
+
+  // 受け取りフォルダ（iCloud Drive など）を見て、新しいプリントを自動で取り込む（ホーム・編集画面のどちらでも）
+  useEffect(() => {
+    void initInbox();
+  }, []);
 
   useEffect(() => {
     const onHash = () => setProjectId(parseHash());

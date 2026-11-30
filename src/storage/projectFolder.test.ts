@@ -67,7 +67,8 @@ function bundle(images: string[]): ProjectBundle {
     createdAt: 0,
     updatedAt: 0,
     savedAt: 0,
-    images: images.map((_, i) => ({ id: `img${i}`, file: `images/0${i + 1}.png`, width: 1, height: 1 })),
+    // 実際のアプリと同じく、画像を変えると ID も変わる
+    images: images.map((c, i) => ({ id: `img-${c}`, file: `images/0${i + 1}.png`, width: 1, height: 1 })),
     doc: { pages: [] },
   } as unknown as ProjectBundle['project'];
   return {
@@ -118,5 +119,21 @@ describe('writeBundles（フォルダへ上書き）', () => {
       await expect(writeBundles(root as unknown as DirHandle, [bundle(['X', 'Y', 'Z'])])).rejects.toThrow();
       expect(await readProject(root)).toEqual(['A', 'B']);
     }
+  });
+
+  it('前回と同じ画像は書き直さず、書き込みの内容だけ上書きする', async () => {
+    FakeDir.failAfter = Infinity;
+    const root = new FakeDir('root');
+    await writeBundles(root as unknown as DirHandle, [bundle(['A', 'B'])]);
+    FakeDir.writes = 0;
+    await writeBundles(root as unknown as DirHandle, [bundle(['A', 'B'])]);
+    // project.json と README.txt だけ
+    expect(FakeDir.writes).toBe(2);
+    expect(await readProject(root)).toEqual(['A', 'B']);
+    FakeDir.writes = 0;
+    await writeBundles(root as unknown as DirHandle, [bundle(['A', 'C'])]);
+    expect(FakeDir.writes).toBe(3);
+    expect(await readProject(root)).toEqual(['A', 'C']);
+    expect(root.dirs.get('テスト')!.dirs.get('images')!.files.size).toBe(2);
   });
 });

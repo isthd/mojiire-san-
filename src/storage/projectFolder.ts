@@ -221,9 +221,29 @@ async function overwriteBundle(dir: FileSystemDirectoryHandle, b: ProjectBundle)
   }
 
   const prefix = `${IMAGES_DIR}/`;
+  // 前回の保存と同じ画像（画像は変えると ID も変わる）は、書き直さずにそのまま使う。
+  // 自動で何度も上書きするとき（受け取りフォルダ）に、iCloud Drive などへ同じ画像を何度も送らないため
+  const previous = new Map<string, string>();
+  try {
+    const old = JSON.parse((await readTextAt(dir, PROJECT_FILE)) ?? 'null') as FolderProjectFile | null;
+    for (const img of old?.id === b.id ? old.images ?? [] : []) {
+      const name = typeof img.file === 'string' && img.file.startsWith(prefix) ? img.file.slice(prefix.length) : '';
+      if (name && !name.includes('/') && oldNames.has(name)) previous.set(img.id, name);
+    }
+  } catch {
+    /* 読めなければすべて書き直す */
+  }
   const renamed = new Map<string, string>();
   const newNames = new Set<string>();
+  const reused = new Set<string>();
   for (const img of b.project.images) {
+    const same = previous.get(img.id);
+    if (same && !newNames.has(same)) {
+      newNames.add(same);
+      reused.add(img.file);
+      renamed.set(img.file, prefix + same);
+      continue;
+    }
     const file = img.file.slice(prefix.length);
     const dot = file.lastIndexOf('.');
     const stem = dot < 0 ? file : file.slice(0, dot);
@@ -239,7 +259,7 @@ async function overwriteBundle(dir: FileSystemDirectoryHandle, b: ProjectBundle)
   };
 
   for (const f of b.files) {
-    if (f.path === PROJECT_FILE) continue;
+    if (f.path === PROJECT_FILE || reused.has(f.path)) continue;
     await writeFileAt(dir, renamed.get(f.path) ?? f.path, f.data);
   }
   await writeFileAt(dir, PROJECT_FILE, projectBlob(project));
