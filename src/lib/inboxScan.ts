@@ -144,3 +144,44 @@ export function parseMarker(text: string | null): string[] {
 export function markerText(keys: Iterable<string>): string {
   return JSON.stringify({ format: MARKER_FORMAT, version: 1, imported: [...new Set(keys)].sort() }, null, 1);
 }
+
+export interface PathFile extends ListedFile {
+  /** "選んだフォルダ/…/ファイル名"（<input webkitdirectory> の webkitRelativePath） */
+  path: string;
+}
+
+/**
+ * 選んだフォルダの中身（パス付きのファイル一覧）を、フォルダを直接読んだときと同じ形にする。
+ * 2段目より深いもの（「文字入れさん」の中のプロジェクトなど）は見ない。
+ * パスにフォルダ名がない（フォルダを選べずファイルを選んだ）ときは、すべて直下のファイルとして扱う。
+ */
+export function listingFromPaths(files: PathFile[]): { root: string | null; listing: Listing; byKey: Map<string, number> } {
+  const listing: Listing = { files: [], dirs: [] };
+  const byKey = new Map<string, number>();
+  const dirs = new Map<string, ListedDir>();
+  const hasRoot = files.length > 0 && files.every((f) => f.path.includes('/'));
+  const root = hasRoot ? files[0].path.split('/')[0] : null;
+  files.forEach((f, i) => {
+    const parts = f.path.split('/').filter(Boolean);
+    const rel = hasRoot ? parts.slice(1) : [parts.at(-1) ?? f.name];
+    const item: ListedFile = { name: f.name, size: f.size, lastModified: f.lastModified };
+    if (rel.length === 1) {
+      listing.files.push(item);
+      byKey.set(fileKey(null, item), i);
+      return;
+    }
+    let d = dirs.get(rel[0]);
+    if (!d) {
+      d = { name: rel[0], files: [], isProject: false };
+      dirs.set(rel[0], d);
+      listing.dirs.push(d);
+    }
+    if (rel.length !== 2) return;
+    if (rel[1] === 'project.json') d.isProject = true;
+    else {
+      d.files.push(item);
+      byKey.set(fileKey(d.name, item), i);
+    }
+  });
+  return { root, listing, byKey };
+}

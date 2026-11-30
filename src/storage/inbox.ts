@@ -10,6 +10,7 @@ import {
   countHeic,
   fileKey,
   isPrintFileName,
+  listingFromPaths,
   listingKeys,
   MARKER_FILE,
   markerText,
@@ -44,6 +45,15 @@ interface Persisted {
   synced: Record<string, string>;
   /** 編集したが、まだフォルダへ書き込めていないプロジェクト（許可がない間など） */
   dirty: string[];
+  /** スマホ・iPad：前に確認したフォルダ（フォルダを見ておけない端末で、ボタンを押して確認する） */
+  picked?: PickedFolder | null;
+}
+
+export interface PickedFolder {
+  /** 選んだフォルダの名前（ファイルを選んだときは null） */
+  name: string | null;
+  /** 確認した日時 */
+  at: number;
 }
 
 export type InboxStatus =
@@ -67,6 +77,8 @@ interface InboxUI {
   heic: number;
   /** プロジェクトを取り込むたびに増える（ホーム画面の一覧を読み直すため） */
   revision: number;
+  /** スマホ・iPad：前に確認したフォルダ */
+  picked: PickedFolder | null;
 }
 
 export const useInbox = create<InboxUI>(() => ({
@@ -76,6 +88,7 @@ export const useInbox = create<InboxUI>(() => ({
   lastChecked: null,
   heic: 0,
   revision: 0,
+  picked: null,
 }));
 
 const set = (patch: Partial<InboxUI>) => useInbox.setState(patch);
@@ -397,6 +410,7 @@ export function initInbox(): Promise<void> {
         set({ status: 'unsupported' });
         try {
           persisted = { imported: [], synced: {}, dirty: [], ...((await getKV<Persisted>(KV_STATE)) ?? {}) };
+          set({ picked: persisted.picked ?? null });
         } catch {
           /* 取り込み済みの記録がなくても動く */
         }
@@ -481,7 +495,7 @@ export async function stopInbox(): Promise<void> {
   previous = new Set();
   await setKV(KV_DIR, null).catch(() => undefined);
   await savePersisted();
-  set({ status: canPickDirectory() ? 'off' : 'unsupported', dirName: null, lastChecked: null, heic: 0, activity: null });
+  set({ status: canPickDirectory() ? 'off' : 'unsupported', dirName: null, lastChecked: null, heic: 0, activity: null, picked: null });
 }
 
 /** 取り込んだプリントのうち、受け取りフォルダへ書き込んでいるプロジェクトか */
@@ -489,40 +503,76 @@ export function isSyncedProject(projectId: string): boolean {
   return projectId in persisted.synced;
 }
 
-// ---- iPad / iPhone：選んだファイルのうち新しいものだけ取り込む ----
+// ---- スマホ・iPad：ボタンを押してフォルダを選ぶと、新しいプリントだけ取り込む ----
+// iPhone / iPad の Safari（iOS 18.4 から）は <input webkitdirectory> でフォルダの中身を読めるが、
+// フォルダを覚えておいたり書き込んだりはできないので、確認のたびにフォルダを選んでもらう。
 
 export interface PickedResult {
+  /** 取り込んだプリントの名前 */
   imported: string[];
+  /** 取り込み済みで飛ばしたプリントの数 */
   skipped: number;
   failed: string[];
+  heic: number;
 }
 
-/** 選んだファイル（受け取りフォルダの中身）のうち、まだ取り込んでいないものを1つずつプリントとして取り込む */
-export async function importNewPickedFiles(list: File[], onBusy?: (m: string) => void): Promise<PickedResult> {
+let checkingPicked = false;
+
+/**
+ * 選んだフォルダの中身（またはファイル）のうち、まだ取り込んでいないプリントを取り込む。
+ * フォルダの分け方はパソコンと同じ（直下のファイル1つ = 1プリント、中のフォルダ = 複数ページのプリント、「文字入れさん」は見ない）。
+ */
+export async function checkPickedFiles(list: File[]): Promise<PickedResult> {
   await initInbox();
-  const out: PickedResult = { imported: [], skipped: 0, failed: [] };
-  const files = list.filter((f) => isPrintFileName(f.name)).sort((a, b) => a.name.localeCompare(b.name, 'ja', { numeric: true }));
-  const seen = new Set(persisted.imported);
-  for (let i = 0; i < files.length; i++) {
-    const f = files[i];
-    const key = fileKey(null, f);
-    if (seen.has(key)) {
-      out.skipped++;
-      continue;
+  const out: PickedResult = { imported: [], skipped: 0, failed: [], heic: 0 };
+  if (checkingPicked) return out;
+  checkingPicked = true;
+  try {
+    const { root: folder, listing, byKey } = listingFromPaths(
+      list.map((f) => ({ path: f.webkitRelativePath || f.name, name: f.name, size: f.size, lastModified: f.lastModified })),
+    );
+    out.heic = countHeic(listing);
+    const imported = new Set(persisted.imported);
+    // 選んだ時点でファイルはそろっているので、すべて「落ち着いた」ものとして扱う
+    const all = planImports(listing, new Set(), listingKeys(listing), Date.now());
+    const plans = planImports(listing, imported, listingKeys(listing), Date.now());
+    out.skipped = all.length - plans.length;
+    for (let i = 0; i < plans.length; i++) {
+      const plan = plans[i];
+      const files = plan.keys.map((k) => list[byKey.get(k)!]).map(withType);
+      const count = plans.length > 1 ? `（${i + 1}/${plans.length}）` : '';
+      set({ activity: `「${plan.label}」を取り込み中…${count}` });
+      try {
+        const r = await importPrint(files, {
+          name: isGenericName(plan.label) ? defaultName() : plan.label,
+          folderId: null,
+          autoName: !plan.dir || isGenericName(plan.label),
+          onBusy: (m) => set({ activity: `「${plan.label}」${count}：${m}` }),
+        });
+        if (r.meta) out.imported.push(r.meta.name);
+        else out.failed.push(plan.label);
+      } catch (e) {
+        console.error('inbox import failed', e);
+        out.failed.push(plan.label);
+        continue; // 次の確認でもう一度
+      }
+      for (const k of plan.keys) imported.add(k);
+      persisted.imported = [...imported];
+      await savePersisted();
+      set({ revision: useInbox.getState().revision + 1 });
     }
-    const label = f.name.replace(/\.[^.]+$/, '');
-    const prefix = files.length > 1 ? `(${i + 1}/${files.length}) ` : '';
-    const r = await importPrint([f], {
-      name: isGenericName(label) ? defaultName() : label,
-      folderId: null,
-      onBusy: (m) => onBusy?.(prefix + m),
-    });
-    seen.add(key);
-    persisted.imported = [...seen];
+    // 前に選んだフォルダとして覚える（ホーム画面に「確認する」を出すため）。フォルダを選ばずファイルを選んだときは前の名前のまま
+    persisted.picked = { name: folder ?? persisted.picked?.name ?? null, at: Date.now() };
     await savePersisted();
-    if (r.meta) out.imported.push(r.meta.name);
-    else out.failed.push(f.name);
+    set({ picked: persisted.picked, heic: out.heic });
+    return out;
+  } finally {
+    checkingPicked = false;
+    set({ activity: null });
   }
-  set({ revision: useInbox.getState().revision + 1 });
-  return out;
+}
+
+function withType(f: File): File {
+  if (f.type) return f;
+  return new File([f], f.name, { type: /\.pdf$/i.test(f.name) ? 'application/pdf' : guessImageType(f.name) });
 }

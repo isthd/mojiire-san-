@@ -1,15 +1,65 @@
 // 「受け取りフォルダ」の設定ダイアログ。
 // パソコン（Chrome / Edge）：iCloud Drive などのフォルダを選ぶと、新しいプリントが入るたびに自動で取り込み、
 //   同じフォルダの中の「文字入れさん」フォルダへ書き込む（編集すると自動で上書き）
-// iPad / iPhone：フォルダを見ておけないので、選んだファイルのうち新しいものだけ取り込む
+// スマホ・iPad：フォルダを見ておけないので、「確認する」を押してフォルダを選ぶと、新しいプリントだけ取り込む
 import { FolderInput, FolderOpen, Pause, RefreshCw, Upload } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { OUTPUT_DIR } from '../../lib/inboxScan';
 import { pickDirectory, type DirHandle } from '../../storage/fsAccess';
 import { ACCEPT_ATTR } from '../../storage/imageImport';
-import { checkInbox, countPrintsIn, importNewPickedFiles, resumeInbox, setInboxFolder, stopInbox, useInbox } from '../../storage/inbox';
+import { checkInbox, checkPickedFiles, countPrintsIn, resumeInbox, setInboxFolder, stopInbox, useInbox } from '../../storage/inbox';
+import { supportsDirectoryInput } from '../../storage/inputFiles';
 import { toast } from '../../store/toastStore';
 import { Button, Modal } from '../ui/primitives';
+
+function dateTime(t: number): string {
+  const d = new Date(t);
+  return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+}
+
+/**
+ * スマホ・iPad：フォルダ（選べない端末ではファイル）を選んでもらい、新しいプリントだけ取り込む。
+ * 選ぶ画面はボタンを押した直後にしか開けないので、open はボタンの onClick から呼ぶこと。
+ */
+export function usePickedCheck(onDone?: (importedAny: boolean) => void): { input: ReactNode; open: () => void; folder: boolean } {
+  const ref = useRef<HTMLInputElement>(null);
+  const [folder] = useState(supportsDirectoryInput);
+  const run = async (list: FileList | null) => {
+    const files = Array.from(list ?? []);
+    if (!files.length) return;
+    try {
+      const r = await checkPickedFiles(files);
+      const n = r.imported.length;
+      if (n) toast(n === 1 ? `新しいプリント「${r.imported[0]}」を取り込みました` : `新しいプリントを${n}件取り込みました`);
+      else if (r.skipped) toast('新しいプリントはありませんでした（すべて取り込み済み）');
+      else if (!r.failed.length && !r.heic) toast('プリント（写真・PDF）が見つかりませんでした', 'error');
+      if (r.failed.length) toast(`読み込めなかったものがあります：${r.failed.join('、')}`, 'error');
+      if (r.heic) toast(`HEIC 形式の写真 ${r.heic}件は読み込めません（「設定」→「カメラ」→「フォーマット」→「互換性優先」で JPEG になります）`, 'error');
+      onDone?.(n > 0);
+    } catch (e) {
+      console.error(e);
+      toast('読み込みに失敗しました', 'error');
+    }
+  };
+  const input = (
+    <input
+      ref={(el) => {
+        ref.current = el;
+        if (folder) el?.setAttribute('webkitdirectory', '');
+      }}
+      type="file"
+      multiple
+      // フォルダを選ぶときに種類をしぼると、iPhone ではフォルダを選べないことがある
+      accept={folder ? undefined : ACCEPT_ATTR}
+      hidden
+      onChange={(e) => {
+        void run(e.target.files);
+        e.target.value = '';
+      }}
+    />
+  );
+  return { input, open: () => ref.current?.click(), folder };
+}
 
 function timeLabel(t: number | null): string {
   if (!t) return 'まだ確認していません';
@@ -18,11 +68,11 @@ function timeLabel(t: number | null): string {
 }
 
 export function InboxDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const { status, dirName, activity, lastChecked, heic } = useInbox();
+  const { status, dirName, activity, lastChecked, heic, picked: lastPicked } = useInbox();
   /** フォルダを選んだあと、いま入っているものを取り込むか聞いているところ */
   const [picked, setPicked] = useState<{ dir: DirHandle; count: number } | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
-  const fileInput = useRef<HTMLInputElement>(null);
+  const phone = usePickedCheck((any) => any && onClose());
 
   useEffect(() => {
     if (!open) {
@@ -70,30 +120,19 @@ export function InboxDialog({ open, onClose }: { open: boolean; onClose: () => v
     if (!(await resumeInbox())) toast('フォルダを使う許可がもらえませんでした', 'error');
   };
 
-  const pickFiles = async (list: FileList | null) => {
-    const files = Array.from(list ?? []);
-    if (!files.length) return;
-    setBusy('読み込み中…');
-    try {
-      const r = await importNewPickedFiles(files, setBusy);
-      if (r.imported.length) toast(r.imported.length === 1 ? `「${r.imported[0]}」を取り込みました` : `${r.imported.length}件のプリントを取り込みました`);
-      else if (r.skipped) toast('新しいプリントはありませんでした（すべて取り込み済み）');
-      if (r.failed.length) toast(`読み込めなかったファイルがあります：${r.failed.join('、')}`, 'error');
-      if (r.imported.length) onClose();
-    } catch (e) {
-      console.error(e);
-      toast('読み込みに失敗しました', 'error');
-    } finally {
-      setBusy(null);
-    }
-  };
-
   const footer = (() => {
     if (status === 'unsupported') {
       return (
-        <Button variant="primary" onClick={() => fileInput.current?.click()} disabled={!!busy}>
-          <Upload size={18} /> ファイルを選ぶ
-        </Button>
+        <>
+          {lastPicked && (
+            <Button onClick={() => void stopInbox()} disabled={!!activity}>
+              やめる
+            </Button>
+          )}
+          <Button variant="primary" onClick={phone.open} disabled={!!activity}>
+            {phone.folder ? <FolderOpen size={18} /> : <Upload size={18} />} {phone.folder ? 'フォルダを選んで確認' : 'ファイルを選ぶ'}
+          </Button>
+        </>
       );
     }
     if (picked) {
@@ -137,19 +176,39 @@ export function InboxDialog({ open, onClose }: { open: boolean; onClose: () => v
     <Modal open={open} title="受け取りフォルダ（自動で取り込む）" onClose={onClose} footer={footer}>
       <div className="space-y-3 text-[14px] leading-relaxed text-neutral-700">
         {status === 'unsupported' ? (
-          <>
-            <p>
-              この端末のブラウザでは、フォルダを見ておいて自動で取り込むことはできません（パソコンの <b>Chrome</b> / <b>Edge</b> で使えます）。
-            </p>
-            <p>
-              かわりに、プリントを入れている <b>iCloud Drive</b> などのフォルダの写真・PDF をまとめて選ぶと、
-              <b>まだ取り込んでいないものだけ</b>を1つずつプリントとして取り込みます。
-            </p>
-            <ol className="list-decimal space-y-1 pl-5">
-              <li>「ファイルを選ぶ」→（メニューが出たら「ファイルを選択」）→ 受け取りフォルダを開く</li>
-              <li>右上の「選択」→ 写真・PDF をすべて選んで「開く」</li>
-            </ol>
-          </>
+          phone.folder ? (
+            <>
+              <p>
+                <b>iCloud Drive</b> などの、プリントの写真・PDF を入れているフォルダを選ぶと、<b>まだ取り込んでいないプリントだけ</b>を取り込んで、名前と教科をつけます。
+              </p>
+              <ol className="list-decimal space-y-1 pl-5">
+                <li>「フォルダを選んで確認」を押す</li>
+                <li>「ブラウズ」→「iCloud Drive」→ 受け取りフォルダを開いて、右上の「開く」</li>
+              </ol>
+              {lastPicked && (
+                <p className="rounded-xl bg-neutral-100 px-3 py-2 text-[13px]">
+                  前回：{lastPicked.name ? `「${lastPicked.name}」` : 'ファイルを選んで'}確認（{dateTime(lastPicked.at)}）。ホーム画面の「新しいプリントを確認」からも確認できます
+                </p>
+              )}
+              <ul className="list-disc space-y-1 pl-5 text-[13px] text-neutral-500">
+                <li>スマホのブラウザは自分でフォルダを見に行けないため、確認のたびにフォルダを選びます（パソコンの Chrome・Edge なら自動）</li>
+                <li>フォルダの中のファイル1つが1つのプリント、中のフォルダに入れた写真はまとめて1つのプリントになります</li>
+                <li>写真アプリの写真は、共有 →「"ファイル"に保存」で受け取りフォルダへ入れられます</li>
+              </ul>
+            </>
+          ) : (
+            <>
+              <p>
+                この端末のブラウザではフォルダを選べないため、プリントを入れている <b>iCloud Drive</b> などのフォルダの写真・PDF をまとめて選んでください。
+                <b>まだ取り込んでいないものだけ</b>を1つずつプリントとして取り込みます。
+              </p>
+              <ol className="list-decimal space-y-1 pl-5">
+                <li>「ファイルを選ぶ」→（メニューが出たら「ファイルを選択」）→ 受け取りフォルダを開く</li>
+                <li>右上の「選択」→ 写真・PDF をすべて選んで「開く」</li>
+              </ol>
+              <p className="text-[13px] text-neutral-500">iOS 18.4 以降にすると、フォルダごと選べるようになります。</p>
+            </>
+          )
         ) : picked ? (
           <>
             <p>
@@ -202,31 +261,37 @@ export function InboxDialog({ open, onClose }: { open: boolean; onClose: () => v
             </button>
           </>
         )}
-        {busy && (
+        {(busy || (status === 'unsupported' && activity)) && (
           <p className="rounded-xl bg-neutral-100 px-3 py-2 text-center font-medium" role="status">
-            {busy}
+            {busy ?? activity}
           </p>
         )}
       </div>
-      <input
-        ref={fileInput}
-        type="file"
-        accept={ACCEPT_ATTR}
-        multiple
-        hidden
-        onChange={(e) => {
-          void pickFiles(e.target.files);
-          e.target.value = '';
-        }}
-      />
+      {phone.input}
     </Modal>
   );
 }
 
 /** ホーム画面に出す、受け取りフォルダの状態（使っていないときは出さない） */
 export function InboxStatusLine({ onOpen, className, style }: { onOpen: () => void; className?: string; style?: React.CSSProperties }) {
-  const { status, dirName, activity } = useInbox();
-  if (status === 'off' || status === 'unsupported') return null;
+  const { status, dirName, activity, picked } = useInbox();
+  const phone = usePickedCheck();
+  if (status === 'off') return null;
+  // スマホ・iPad：前に確認したことがあれば「新しいプリントを確認」（押すとすぐフォルダを選ぶ画面）
+  if (status === 'unsupported') {
+    if (!picked && !activity) return null;
+    return (
+      <>
+        <button type="button" onClick={phone.open} disabled={!!activity} className={className} style={style}>
+          <RefreshCw size={15} className={activity ? 'shrink-0 animate-spin' : 'shrink-0'} aria-hidden />
+          <span className="truncate">
+            {activity ?? `${picked?.name ? `「${picked.name}」の` : ''}新しいプリントを確認（前回 ${dateTime(picked!.at)}）`}
+          </span>
+        </button>
+        {phone.input}
+      </>
+    );
+  }
   const text =
     status === 'watching'
       ? activity ?? `「${dirName}」に入ったプリントを自動で取り込みます`

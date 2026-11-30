@@ -760,7 +760,7 @@ export function HomeScreen({ onOpen, onSwitchDesign }: { onOpen: (id: string) =>
       <main className="mx-auto max-w-6xl px-4 py-5 sm:py-7" style={{ paddingBottom: `calc(${selecting ? 88 : 24}px + env(safe-area-inset-bottom))` }}>
         <div className={cx('grid gap-4', continueItems.length > 0 && 'lg:grid-cols-[340px_minmax(0,1fr)]')}>
           {/* 作成の入口（撮影・写真/PDF・テンプレート） */}
-          <section aria-label="プリントを読み込む" className="rounded-2xl p-4 text-white sm:p-5" style={{ background: HOME.primary }}>
+          <section aria-label="プリントを読み込む" className="min-w-0 rounded-2xl p-4 text-white sm:p-5" style={{ background: HOME.primary }}>
             <button
               type="button"
               onClick={() => imageInput.current?.click()}

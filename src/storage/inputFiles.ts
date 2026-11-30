@@ -47,8 +47,23 @@ export async function fromDrop(dt: DataTransfer): Promise<InputFile[] | null> {
   return out;
 }
 
-/** フォルダ選択の <input webkitdirectory> が使えるか（iPad / iPhone では使えない） */
+/**
+ * iPhone / iPad の版（18.4 → 18.04）。iPhone / iPad でなければ null、版が分からなければ 0。
+ * iPad の Safari はパソコン向けの表示（Macintosh）を名乗るので、指で触れるかどうかで見分ける。
+ */
+export function iosVersion(ua: string, maxTouchPoints: number): number | null {
+  const ios = /iP(ad|hone|od)/.test(ua) || (ua.includes('Macintosh') && maxTouchPoints > 1);
+  if (!ios) return null;
+  const m = /OS (\d+)[_.](\d+)/.exec(ua) ?? /Version\/(\d+)\.(\d+)/.exec(ua);
+  return m ? Number(m[1]) + Number(m[2]) / 100 : 0;
+}
+
+/**
+ * フォルダ選択の <input webkitdirectory> が使えるか。
+ * iPhone / iPad は iOS 18.4 から使える（それより前はフォルダを選べない）
+ */
 export function supportsDirectoryInput(): boolean {
-  const ios = /iP(ad|hone|od)/.test(navigator.userAgent) || (navigator.userAgent.includes('Mac') && navigator.maxTouchPoints > 1);
-  return !ios && 'webkitdirectory' in document.createElement('input');
+  const v = iosVersion(navigator.userAgent, navigator.maxTouchPoints);
+  if (v !== null) return v >= 18.04;
+  return 'webkitdirectory' in document.createElement('input');
 }

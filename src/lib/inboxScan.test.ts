@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   countHeic,
   fileKey,
+  listingFromPaths,
   listingKeys,
   markerText,
   OUTPUT_DIR,
@@ -89,4 +90,27 @@ describe('取り込み済み.json', () => {
 
 it('HEIC を数える', () => {
   expect(countHeic({ files: [f('IMG_1.HEIC'), f('a.jpg')], dirs: [{ name: 'd', files: [f('b.heif')], isProject: false }] })).toBe(2);
+});
+
+describe('listingFromPaths', () => {
+  const p = (path: string, size = 100) => ({ path, name: path.split('/').at(-1)!, size, lastModified: old });
+  it('選んだフォルダの直下とその中のフォルダに分ける', () => {
+    const { root, listing, byKey } = listingFromPaths([
+      p('受け取り/a.jpg'),
+      p('受け取り/理科/1.jpg'),
+      p('受け取り/理科/2.jpg'),
+      p('受け取り/文字入れさん/数学/project.json'),
+      p('受け取り/文字入れさん/数学/images/01.png'),
+      p('受け取り/前の保存/project.json'),
+    ]);
+    expect(root).toBe('受け取り');
+    const plans = planImports(listing, new Set(), listingKeys(listing), NOW);
+    expect(plans.map((x) => x.label)).toEqual(['a', '理科']);
+    expect(plans[1].keys.map((k) => byKey.get(k))).toEqual([1, 2]);
+  });
+  it('フォルダを選べずファイルを選んだときは、すべて直下のファイル', () => {
+    const { root, listing } = listingFromPaths([p('a.jpg'), p('b.pdf')]);
+    expect(root).toBeNull();
+    expect(listing.files.map((f) => f.name)).toEqual(['a.jpg', 'b.pdf']);
+  });
 });
