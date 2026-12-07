@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!--
+  解答欄検出 AI の確かめ用のプリント（合成データとは別に手で作ったもの）。
+  .fld（囲み欄）・.ful（下線の欄）・.fbr（かっこの中）を正解の欄として取り出す。縦書きの欄は .v を付ける。
+  1 ページ = 1 つの .page（render.mjs が 1 枚ずつ画像にする）
+-->
+<style>
+  body { margin: 0; background: #fff; }
+  .page { width: 1240px; height: 1754px; position: relative; box-sizing: border-box; padding: 90px 100px; font-family: 'Yu Mincho', 'MS Mincho', serif; font-size: 30px; color: #111; overflow: hidden; background: #fff; }
+  .g { font-family: 'Yu Gothic', 'Meiryo', sans-serif; }
+  .ud { font-family: 'UD Digi Kyokasho N-R', 'BIZ UDGothic', sans-serif; }
+  h1 { font-size: 52px; margin: 0 0 10px; }
+  .row { display: flex; align-items: center; }
+  .fld { display: inline-block; border: 2px solid #111; box-sizing: border-box; vertical-align: middle; }
+  .thick { border-width: 4px; }
+  .ful { display: inline-block; border-bottom: 2px solid #111; height: 1.35em; vertical-align: bottom; }
+  .fbr { display: inline-block; }
+  .dash { border-style: dashed; }
+  .fb { display: inline-block; width: 6em; height: 1.1em; vertical-align: middle; }
+  .vert .fb { width: 1.1em; height: 5em; }
+  table { border-collapse: collapse; }
+  td, th { border: 2px solid #111; padding: 0; text-align: center; font-weight: normal; }
+  td.fld, th.fld { display: table-cell; }
+  .sect { display: flex; align-items: center; margin: 46px 0 22px; font-weight: bold; }
+  .num { display: inline-block; width: 46px; height: 46px; background: #111; color: #fff; text-align: center; line-height: 46px; margin-right: 18px; font-family: sans-serif; }
+  .hr2 { border-top: 2px solid #111; border-bottom: 2px solid #111; height: 4px; margin: 14px 0 0; }
+  .vert { writing-mode: vertical-rl; }
+  .box-note { border: 2px solid #111; border-radius: 14px; padding: 14px 24px; }
+</style>
+</head>
+<body>
+
+<!-- 1 算数 計算ドリル -->
+<div class="page g">
+  <h1>算数 計算ドリル ⑫</h1>
+  <div class="row" style="justify-content: space-between">
+    <span style="font-size: 26px">2けたのたし算・ひき算</span>
+    <span>名前 <span class="ful" style="width: 380px"></span></span>
+  </div>
+  <div class="row" style="justify-content: flex-end; margin-top: 16px">
+    <span class="fld thick" style="width: 150px; height: 80px"></span><span style="margin-left: 6px">点</span>
+  </div>
+  <div class="sect"><span class="num">1</span>次の計算をしましょう。</div>
+  <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; row-gap: 40px; margin-left: 30px">
+    <div>(1) 36 + 47 = <span class="fld" style="width: 110px; height: 58px"></span></div>
+    <div>(2) 58 + 25 = <span class="fld" style="width: 110px; height: 58px"></span></div>
+    <div>(3) 72 − 38 = <span class="fld" style="width: 110px; height: 58px"></span></div>
+    <div>(4) 64 − 29 = <span class="fld" style="width: 110px; height: 58px"></span></div>
+    <div>(5) 19 + 66 = <span class="fld" style="width: 110px; height: 58px"></span></div>
+    <div>(6) 90 − 47 = <span class="fld" style="width: 110px; height: 58px"></span></div>
+  </div>
+  <div class="sect"><span class="num">2</span>□にあてはまる数を書きましょう。</div>
+  <div style="margin-left: 30px; line-height: 2.6">
+    <div>(1) 45 + <span class="fld" style="width: 64px; height: 56px"></span> = 80</div>
+    <div>(2) <span class="fld" style="width: 64px; height: 56px"></span> − 18 = 27</div>
+  </div>
+  <div class="sect"><span class="num">3</span>文しょうを読んで答えましょう。</div>
+  <div style="margin-left: 30px; line-height: 1.8">
+    あめが 34こ あります。17こ 食べると、のこりは 何こ ですか。<br>
+    しき <span class="fld" style="width: 420px; height: 64px; margin: 14px 0"></span><br>
+    答え <span class="fld" style="width: 200px; height: 64px"></span> こ
+  </div>
+  <div class="sect"><span class="num">4</span>ひっ算で しましょう。</div>
+  <div style="display: flex; gap: 120px; margin-left: 60px; font-size: 40px; font-family: monospace">
+    <div style="text-align: right; line-height: 1.4">  56<br>+ 38<div style="border-top: 3px solid #111; height: 60px"></div></div>
+    <div style="text-align: right; line-height: 1.4">  83<br>− 27<div style="border-top: 3px solid #111; height: 60px"></div></div>
+  </div>
+</div>
+
+<!-- 2 理科 解答用紙 -->
+<div class="page">
+  <h1 class="g">理科 第2回 定期テスト 解答用紙</h1>
+  <div class="row" style="justify-content: flex-end; gap: 0; margin: 20px 0">
+    <table class="g" style="font-size: 24px">
+      <tr><td style="width: 70px; height: 40px">組</td><td style="width: 70px">番</td><td style="width: 340px">氏名</td><td style="width: 150px">得点</td></tr>
+      <tr><td class="fld" style="height: 70px"></td><td class="fld"></td><td class="fld"></td><td class="fld"></td></tr>
+    </table>
+  </div>
+  <div style="display: flex; gap: 40px">
+    <table style="font-size: 26px">
+      <tr><td rowspan="5" style="width: 60px" class="g">1</td><td style="width: 70px; height: 78px">(1)</td><td class="fld" style="width: 380px"></td></tr>
+      <tr><td style="height: 78px">(2)</td><td class="fld"></td></tr>
+      <tr><td style="height: 78px">(3)</td><td style="text-align: left"><span class="fld" style="border: none; width: 300px; height: 70px"></span> g</td></tr>
+      <tr><td style="height: 78px">(4)</td><td class="fld"></td></tr>
+      <tr><td style="height: 78px">(5)</td><td style="text-align: left"><span class="fld" style="border: none; width: 300px; height: 70px"></span> ℃</td></tr>
+    </table>
+    <table style="font-size: 26px">
+      <tr><td rowspan="4" style="width: 60px" class="g">2</td><td style="width: 70px; height: 78px">(1)</td><td class="fld" style="width: 360px"></td></tr>
+      <tr><td style="height: 78px">(2)</td><td class="fld"></td></tr>
+      <tr><td style="height: 156px">(3)</td><td class="fld"></td></tr>
+      <tr><td style="height: 78px">(4)</td><td style="text-align: left">記号 <span class="fld" style="border: none; width: 240px; height: 70px"></span></td></tr>
+    </table>
+  </div>
+  <table style="font-size: 26px; margin-top: 40px">
+    <tr><td rowspan="3" style="width: 60px" class="g">3</td><td style="width: 70px; height: 78px">(1)</td><td class="fld" style="width: 300px"></td><td style="width: 70px">(2)</td><td class="fld" style="width: 300px"></td></tr>
+    <tr><td style="height: 78px">(3)</td><td class="fld"></td><td>(4)</td><td class="fld"></td></tr>
+    <tr><td style="height: 200px">(5)</td><td colspan="3" class="fld"></td></tr>
+  </table>
+</div>
+
+<!-- 3 社会 穴うめ -->
+<div class="page">
+  <h1 class="g">社会 まとめプリント「江戸時代のくらし」</h1>
+  <div class="hr2"></div>
+  <div class="sect"><span class="num">1</span>次の文の（　　）にあてはまる言葉を書きなさい。</div>
+  <div style="line-height: 2.5; margin-left: 20px">
+    (1) 1603年、徳川家康は<span class="fbr">（<span class="fb"></span>）</span>に幕府を開いた。<br>
+    (2) 大名を江戸と領地に一年ごとに住まわせる制度を〔<span class="fb"></span>〕という。<br>
+    (3) 鎖国の中でも、長崎の<span class="fbr">（出島）</span>ではオランダと貿易が続けられた。<br>
+    (4) 江戸時代の後半には、<span style="text-decoration: underline; text-underline-offset: 6px">寺子屋</span>で読み書きを学ぶ子どもが増えた。<br>
+    (5) 18世紀には<span class="fbr">（<span class="fb" style="width: 9em"></span>）</span>が「解体新書」を出版した。
+  </div>
+  <div class="sect"><span class="num">2</span>次の語群から選び、記号で答えなさい。</div>
+  <div class="box-note" style="margin: 0 20px">
+    ア 参勤交代　イ 楽市楽座　ウ 株仲間　エ 打ちこわし　オ 百姓一揆
+  </div>
+  <div style="line-height: 2.7; margin: 20px 20px 0">
+    (1) 商人が作った同業者の組合　<span class="fbr">（<span class="fb" style="width: 4em"></span>）</span><br>
+    (2) 都市の人々が米屋などをおそった動き　<span class="fbr">（<span class="fb" style="width: 4em"></span>）</span><br>
+    (3) 農民が集団で年貢の引き下げを求めた動き　<span class="fbr">（<span class="fb" style="width: 4em"></span>）</span>
+  </div>
+  <div class="sect"><span class="num">3</span>鎖国をした理由を、簡単に説明しなさい。</div>
+  <div class="fld" style="width: 100%; height: 200px"></div>
+</div>
+
+<!-- 4 英語 ワーク -->
+<div class="page g">
+  <h1>English Worksheet  Unit 5</h1>
+  <div class="row" style="gap: 30px; justify-content: flex-end">Class <span class="ful" style="width: 120px"></span> No. <span class="ful" style="width: 100px"></span> Name <span class="ful" style="width: 340px"></span></div>
+  <div class="sect"><span class="num">1</span>日本語に合うように、＿＿に適する語を書きなさい。</div>
+  <div style="line-height: 2.8; margin-left: 20px">
+    (1) 私は毎朝7時に起きます。<br>&nbsp;&nbsp;&nbsp; I <span class="ful" style="width: 200px"></span> up at seven every morning.<br>
+    (2) 彼女はテニスが上手です。<br>&nbsp;&nbsp;&nbsp; She is <span class="ful" style="width: 160px"></span> at <span class="ful" style="width: 200px"></span> tennis.<br>
+    (3) あなたはどこに住んでいますか。<br>&nbsp;&nbsp;&nbsp; <span class="ful" style="width: 180px"></span> do you live?
+  </div>
+  <div class="sect"><span class="num">2</span>次の英文を日本語にしなさい。</div>
+  <div style="line-height: 2; margin-left: 20px">
+    (1) I have lived in Kyoto for three years.<br>
+    <span class="ful" style="width: 960px; margin-left: 30px"></span><br>
+    (2) This book is more interesting than that one.<br>
+    <span class="ful" style="width: 960px; margin-left: 30px"></span>
+  </div>
+  <div class="sect"><span class="num">3</span>あなたの好きな季節について、英語で3文書きなさい。</div>
+  <div style="margin-left: 20px">
+    <div class="ful" style="display: block; width: 1000px; height: 70px"></div>
+    <div class="ful" style="display: block; width: 1000px; height: 70px"></div>
+    <div class="ful" style="display: block; width: 1000px; height: 70px"></div>
+  </div>
+</div>
+
+<!-- 5 数学 図形と表 -->
+<div class="page">
+  <h1 class="g">数学 確認テスト（一次関数）</h1>
+  <div class="row" style="justify-content: space-between"><span>2年　組</span><span>名前 <span class="ful" style="width: 360px"></span></span></div>
+  <div class="hr2"></div>
+  <div class="sect"><span class="num">1</span>y = 2x − 3 について、表を完成させなさい。</div>
+  <table style="margin-left: 20px; font-size: 32px">
+    <tr><td style="width: 120px; height: 70px">x</td><td style="width: 130px">−2</td><td style="width: 130px">−1</td><td style="width: 130px">0</td><td style="width: 130px">1</td><td style="width: 130px">2</td></tr>
+    <tr><td style="height: 70px">y</td><td class="fld"></td><td>−5</td><td class="fld"></td><td class="fld"></td><td>1</td></tr>
+  </table>
+  <div class="sect"><span class="num">2</span>右のグラフの直線の式を求めなさい。</div>
+  <div style="display: flex; gap: 60px; margin-left: 20px">
+    <svg width="420" height="420" viewBox="0 0 420 420">
+      <g stroke="#999" stroke-width="1">
+        <path d="M0 0V420M35 0V420M70 0V420M105 0V420M140 0V420M175 0V420M210 0V420M245 0V420M280 0V420M315 0V420M350 0V420M385 0V420M420 0V420"/>
+        <path d="M0 0H420M0 35H420M0 70H420M0 105H420M0 140H420M0 175H420M0 210H420M0 245H420M0 280H420M0 315H420M0 350H420M0 385H420M0 420H420"/>
+      </g>
+      <path d="M0 210H420M210 0V420" stroke="#111" stroke-width="3"/>
+      <path d="M70 420L385 0" stroke="#111" stroke-width="3"/>
+      <text x="190" y="235" font-size="22">O</text>
+    </svg>
+    <div style="flex: 1">
+      <div style="margin-bottom: 10px">式</div>
+      <div class="fld" style="width: 100%; height: 90px"></div>
+      <div style="margin: 40px 0 10px">傾き</div>
+      <div class="fld" style="width: 220px; height: 80px"></div>
+    </div>
+  </div>
+  <div class="sect"><span class="num">3</span>次の三角形の面積を求めなさい。</div>
+  <div style="display: flex; gap: 80px; margin-left: 20px; align-items: flex-end">
+    <svg width="380" height="260"><path d="M10 250L370 250L120 20Z" fill="none" stroke="#111" stroke-width="3"/><path d="M120 20V250" stroke="#111" stroke-dasharray="8 6" stroke-width="2"/><text x="170" y="245" font-size="24">12cm</text><text x="128" y="150" font-size="24">8cm</text></svg>
+    <div>答え <span class="fld" style="width: 260px; height: 80px"></span> cm²</div>
+  </div>
+</div>
+
+<!-- 6 国語 縦書き（読みと書き） -->
+<div class="page">
+  <h1 class="g">国語 漢字テスト 第5回</h1>
+  <div class="row" style="justify-content: flex-end; gap: 10px">名前 <span class="fld" style="width: 380px; height: 64px"></span></div>
+  <div class="hr2"></div>
+  <div class="vert" style="height: 1250px; margin-top: 40px; font-size: 34px; line-height: 2.4; float: right">
+    <div class="g" style="font-weight: bold">一　次の――線の漢字の読みを書きなさい。</div>
+    <div>①　<span style="border-right: 2px solid #111">機械</span>を動かす。<span class="fbr v">︵<span class="fb" style="height: 5em"></span>︶</span></div>
+    <div>②　川の<span style="border-right: 2px solid #111">流域</span>に住む。<span class="fbr v">︵<span class="fb" style="height: 5em"></span>︶</span></div>
+    <div>③　<span style="border-right: 2px solid #111">複雑</span>な問題。<span class="fbr v">︵<span class="fb" style="height: 5em"></span>︶</span></div>
+    <div class="g" style="font-weight: bold; margin-right: 30px">二　次のかたかなを漢字に直しなさい。</div>
+    <div>①　<span class="fld v" style="width: 56px; height: 120px"></span>をうける。（シケン）</div>
+    <div>②　友達と<span class="fld v" style="width: 56px; height: 120px"></span>する。（キョウリョク）</div>
+    <div>③　<span class="fld v" style="width: 56px; height: 60px"></span>しい花。（ウツク）</div>
+    <div>④　会議に<span class="fld v" style="width: 56px; height: 120px"></span>する。（シュッセキ）</div>
+  </div>
+</div>
+
+<!-- 7 国語 縦書き 解答用紙 -->
+<div class="page">
+  <h1 class="g">国語 解答用紙</h1>
+  <div class="row" style="justify-content: flex-end; gap: 10px; margin-bottom: 40px">
+    <table class="g" style="font-size: 24px"><tr><td style="width: 80px; height: 64px">組</td><td class="fld" style="width: 90px"></td><td style="width: 80px">番</td><td class="fld" style="width: 90px"></td><td style="width: 90px">氏名</td><td class="fld" style="width: 330px"></td></tr></table>
+  </div>
+  <table style="float: right; font-size: 28px">
+    <tr>
+      <td style="height: 60px; width: 82px">8</td><td style="width: 82px">7</td><td style="width: 82px">6</td><td style="width: 82px">5</td><td style="width: 82px">4</td><td style="width: 82px">3</td><td style="width: 82px">2</td><td style="width: 82px">1</td>
+    </tr>
+    <tr style="height: 520px">
+      <td class="fld v"></td><td class="fld v"></td><td class="fld v"></td><td class="fld v"></td><td class="fld v"></td><td class="fld v"></td><td class="fld v"></td><td class="fld v"></td>
+    </tr>
+  </table>
+  <div style="clear: both; height: 60px"></div>
+  <table style="float: right; font-size: 28px">
+    <tr><td style="height: 60px; width: 130px">問四</td><td style="width: 130px">問三</td><td style="width: 130px">問二</td><td style="width: 130px">問一</td></tr>
+    <tr style="height: 600px"><td class="fld v"></td><td class="fld v"></td><td style="vertical-align: top"><div class="vert" style="margin: 16px auto">ア・イ・ウ・エ</div></td><td class="fld v"></td></tr>
+  </table>
+</div>
+
+<!-- 8 いろいろ（漢字のマス・記述・選択） -->
+<div class="page ud">
+  <h1>学習プリント 3年 国語・算数</h1>
+  <div class="row" style="justify-content: space-between"><span>　月　日（　）</span><span>なまえ <span class="fld" style="width: 360px; height: 60px"></span></span></div>
+  <div class="sect"><span class="num">1</span>□に かん字を 書きましょう。</div>
+  <div style="display: flex; gap: 70px; margin-left: 30px">
+    <div style="text-align: center"><div style="font-size: 20px">こう えん</div><span class="fld" style="width: 66px; height: 66px"></span><span class="fld" style="width: 66px; height: 66px; margin-left: -2px"></span></div>
+    <div style="text-align: center"><div style="font-size: 20px">ど う ろ</div><span class="fld" style="width: 66px; height: 66px"></span><span class="fld" style="width: 66px; height: 66px; margin-left: -2px"></span></div>
+    <div style="text-align: center"><div style="font-size: 20px">しゅくだい</div><span class="fld" style="width: 66px; height: 66px"></span><span class="fld" style="width: 66px; height: 66px; margin-left: -2px"></span></div>
+    <div style="text-align: center"><div style="font-size: 20px">ぎんこう</div><span class="fld" style="width: 66px; height: 66px"></span><span class="fld" style="width: 66px; height: 66px; margin-left: -2px"></span></div>
+  </div>
+  <div class="sect"><span class="num">2</span>正しいものを えらんで、記ごうを（　）に 書きましょう。</div>
+  <div style="margin-left: 30px; line-height: 2.4">
+    1 L は 何 dL ですか。<br>
+    ア 10 dL　　イ 100 dL　　ウ 1000 dL　　　答え <span class="fbr">（<span class="fb" style="width: 3em"></span>）</span>
+  </div>
+  <div class="sect"><span class="num">3</span>夏休みに いちばん 楽しかったことを 書きましょう。</div>
+  <div style="border: 3px solid #111; margin: 0 20px">
+    <div class="fld dash" style="display: block; border-width: 0 0 2px 0; height: 76px"></div>
+    <div class="fld dash" style="display: block; border-width: 0 0 2px 0; height: 76px"></div>
+    <div class="fld dash" style="display: block; border-width: 0 0 2px 0; height: 76px"></div>
+    <div class="fld" style="display: block; border: none; height: 76px"></div>
+  </div>
+  <div class="box-note" style="margin: 40px 20px 0; line-height: 1.8">
+    <b>ポイント</b>　「いつ」「どこで」「だれと」「何をしたか」を<br>わすれずに 書こう。
+  </div>
+</div>
+
+</body>
+</html>

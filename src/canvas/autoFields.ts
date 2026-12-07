@@ -1,6 +1,8 @@
 // 回答欄の自動検出と「ダブルタップで入力」の文字枠の自動配置。
 import { detectAnswerFields, rgbaToGray, type AnswerField } from '../lib/answerFields';
 import { fieldFontSize, pageFieldFontSize } from '../lib/fieldFontSize';
+import { detectFieldsAI } from '../lib/fieldNet/client';
+import { mergeWrapped } from '../lib/fieldNet/merge';
 import { loadPageImage } from '../storage/imageCache';
 import { currentPageOf, useEditor } from '../store/editorStore';
 import { useSettings, type ToolSettings } from '../store/settingsStore';
@@ -27,8 +29,23 @@ async function detectOnPage(page: Page): Promise<AnswerField[]> {
   ctx.drawImage(image, 0, 0, w, h);
   const gray = rgbaToGray(ctx.getImageData(0, 0, w, h).data, w, h);
   canvas.width = canvas.height = 0;
+  // 解答欄検出 AI で探す。改行された欄（続きつき）は従来の方法（罫線の解析）の結果を使う。
+  // AI が動かない環境では従来の方法だけで探す
+  const ai = await detectFieldsAI(gray).catch((e) => {
+    console.warn('解答欄検出 AI が使えないため、従来の方法で探します', e);
+    return null;
+  });
+  const rule = detectAnswerFields(gray);
+  const fields = ai ? mergeWrapped(ai, rule) : rule;
   // 画像座標に戻す
-  return detectAnswerFields(gray).map((f) => ({ ...f, x: f.x / k, y: f.y / k, width: f.width / k, height: f.height / k }));
+  const back = <T extends { x: number; y: number; width: number; height: number }>(f: T): T => ({
+    ...f,
+    x: f.x / k,
+    y: f.y / k,
+    width: f.width / k,
+    height: f.height / k,
+  });
+  return fields.map((f) => (f.next ? { ...back(f), next: back(f.next) } : back(f)));
 }
 
 /** 欄の短い辺（文字の大きさを決める辺） */

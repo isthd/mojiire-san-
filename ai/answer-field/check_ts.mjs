@@ -1,0 +1,22 @@
+// TypeScript の推論が PyTorch と同じ結果になるか確かめる（node 24 で .ts をそのまま読み込む）
+import { readFileSync } from 'node:fs';
+import { performance } from 'node:perf_hooks';
+const dir = process.argv[2];
+const { LAYERS, DATA } = await import('../../src/lib/fieldNet/weights.ts');
+const { createNet, prepareInput, decodeOutput } = await import('../../src/lib/fieldNet/detect.ts');
+const meta = JSON.parse(process.argv[3]);
+const img = { width: meta.w, height: meta.h, data: new Uint8Array(readFileSync(dir + '/img.bin')) };
+const net = createNet(LAYERS, DATA);
+const { input } = prepareInput(img);
+const ref = new Float32Array(readFileSync(dir + '/in.bin').buffer.slice(0));
+let dIn = 0;
+for (let i = 0; i < ref.length; i++) dIn = Math.max(dIn, Math.abs((ref[i] - 200) / 64 - input.data[i]));
+console.log('input', input.w, input.h, 'max diff', dIn.toFixed(4));
+const t = performance.now();
+const out = net.forward(input);
+console.log('forward ms', Math.round(performance.now() - t));
+const o = new Float32Array(readFileSync(dir + '/out.bin').buffer.slice(0));
+let d = 0;
+for (let i = 0; i < o.length; i++) d = Math.max(d, Math.abs(o[i] - out.data[i]));
+console.log('output max diff', d.toFixed(4), out.c, out.h, out.w);
+console.log(decodeOutput(out).slice(0, 5).map((b) => [b.x0, b.y0, b.x1, b.y1].map((v) => v.toFixed(1)).join(',')));
