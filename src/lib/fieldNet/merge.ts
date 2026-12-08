@@ -16,12 +16,14 @@ function same(a: Rect, b: Rect): boolean {
 }
 
 /**
- * 従来の方法で見つかった改行された欄（next つき）があれば、それと重なる AI の欄を置き換える。
- * それ以外は AI の結果をそのまま使う
+ * AI の結果に、従来の方法の結果のうち確かなものを合わせる。
+ * - 改行された欄（next つき）：AI では分からないので、重なる AI の欄を置き換える
+ * - かっこの欄：従来の方法は開きかっこと閉じかっこの組と間の空白を確かめているので確か。
+ *   AI が見のがしやすい「①　　」のようなかぎかっこもあるため、重なる AI の欄を置き換える
  */
 export function mergeWrapped(ai: AnswerField[], rule: AnswerField[]): AnswerField[] {
-  const wrapped = rule.filter((f) => f.next);
-  if (!wrapped.length) return ai;
-  const rest = ai.filter((f) => !wrapped.some((w) => same(f, w) || (w.next && same(f, w.next))));
-  return [...rest, ...wrapped];
+  const sure = rule.filter((f) => f.next || f.kind === 'bracket');
+  if (!sure.length) return ai;
+  const rest = ai.filter((f) => !sure.some((w) => same(f, w) || (w.next && same(f, w.next))));
+  return [...rest, ...sure];
 }

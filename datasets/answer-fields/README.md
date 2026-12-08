@@ -15,7 +15,8 @@ datasets/answer-fields/
 ## 使い方
 
 ```sh
-npm run eval:fields                          # 評価（約20秒）。表が出て、out/predictions.json ができる
+npm run eval:fields                          # アプリと同じ方法（解答欄検出 AI ＋ 従来の方法）で評価。表が出て、out/predictions.json ができる
+FIELDS_DETECTOR=rule npm run eval:fields     # 従来の方法（answerFields.ts）だけで評価
 python3 datasets/answer-fields/visualize.py  # 重ねた画像を out/ に作る（ファイル名を渡すとその画像だけ）
 npm run dataset:fields                       # syn-*.jpg を作り直す（Python 3・Pillow・numpy・IPAフォントが必要）
 ```
@@ -56,7 +57,22 @@ FIELDS_DATASET=/tmp/heldout npm run eval:fields
 - かぎかっこの形：フォントの字形、足の短い ⊓ 形（教科書の書体）、片足の長い形
 - 写真らしさ：傾き（±2.5°）、明るさむら・影、机の写り込み、ぼけ、ざらつき、JPEG、細い切り抜き、縮小（長辺 900〜1600px）
 
-## 今の結果（2026-11-30）
+## アプリと同じ方法の結果（2026-12-08）
+
+アプリは解答欄検出 AI（`src/lib/fieldNet/`、作り方は `ai/answer-field/README.md`）で探し、
+従来の方法の結果のうち確かなもの（改行された欄・かっこの欄）を合わせている（`src/lib/fieldNet/merge.ts`）。
+
+| | 従来の方法だけ | AI だけ | アプリ（AI ＋ 従来の方法） |
+| --- | --- | --- | --- |
+| 「　」縦書き | 97.4% | 52.4% | 98.6% |
+| 「　」横書き | 87.9% | 43.2% | 93.9% |
+| （　）縦書き | | 58.5% | 100.0% |
+| 合計 | 89.9% | 64.4% | 97.5% |
+| 適合率 | 99.3% | 94.6% | 97.9% |
+
+AI はかぎかっこを学習していないので、かぎかっこは従来の方法に頼っている。
+
+## 従来の方法の結果（2026-11-30）
 
 | 種類 | 直す前 | 今 |
 | --- | --- | --- |

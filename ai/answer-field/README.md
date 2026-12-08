@@ -5,7 +5,8 @@
 
 - アプリ側の推論は `src/lib/fieldNet/`（ライブラリを使わずに TypeScript だけで計算。Web Worker で動く）
 - 重みは `src/lib/fieldNet/weights.ts`（`export.py` が書き出す。手で書き換えない）
-- 改行された欄（続きつき）だけは、従来の方法（`src/lib/answerFields.ts`）の結果を使う（`merge.ts`）
+- 改行された欄（続きつき）とかっこの欄は、従来の方法（`src/lib/answerFields.ts`）の結果を使う（`merge.ts`）。
+  AI はかぎかっこ（「①　　」）を学習していないため。かぎかっこの評価は `datasets/answer-fields`（`npm run eval:fields`）
 - AI が動かない環境では、従来の方法だけで探す
 
 ## しくみ
@@ -51,6 +52,8 @@ python export.py runs/v1/last.pt                                 # アプリへ�
 | 　うち写真風 | 0.690 | 0.957 |
 | 合成の検証データ（300枚・2774欄） | 0.565 | **0.952** |
 | 　うち写真風 | 0.377 | 0.917 |
+
+アプリと同じ方法（AI ＋ 従来の方法の確かな欄、`bench_score.py` の app）では、手作りのプリントで F1 0.983（写真風 0.984）、合成の検証データで 0.948。
 
 1枚あたり約0.8秒（パソコン、Web Worker で動くので画面は止まらない）。
 

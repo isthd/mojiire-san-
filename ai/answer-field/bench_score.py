@@ -42,7 +42,7 @@ def score(preds, fields, stats, key):
 stats = defaultdict(lambda: defaultdict(int))
 for p in pred:
     r = index[p['id']]
-    for who in ('rule', 'ai'):
+    for who in ('rule', 'ai', 'app'):
         score(p[who], r['fields'], stats, who)
         score(p[who], r['fields'], stats, who + '_' + r['mode'])
 
@@ -56,7 +56,7 @@ def line(k):
     return f'{k:16s} 適合率 {pr:.3f}  再現率 {rc:.3f}  F1 {f1:.3f}  (正解 {tp} / 誤検出 {fp} / 見逃し {fn})'
 
 
-for who in ('rule', 'ai'):
+for who in ('rule', 'ai', 'app'):
     print(line(who), f" 種類一致 {stats[who]['kind'] / max(1, stats[who]['tp']):.3f}  縦横一致 {stats[who]['vert'] / max(1, stats[who]['tp']):.3f}")
     for m in ('clean', 'scan', 'photo'):
         print('  ' + line(f'{who}_{m}'))

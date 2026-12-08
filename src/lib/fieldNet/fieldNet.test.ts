@@ -149,7 +149,16 @@ describe('改行された欄の合わせ方', () => {
     expect(res.some((r) => r.y === 300)).toBe(true);
   });
 
-  it('続きつきの欄がなければ AI の結果のまま', () => {
+  it('従来の方法のかっこの欄は、重なる AI の欄と置き換えて加える', () => {
+    const ai = [f(100, 100, 200, 30, { kind: 'underline' }), f(0, 300, 50, 50)];
+    const rule = [f(110, 98, 190, 34, { kind: 'bracket' }), f(400, 400, 20, 120, { kind: 'bracket', vertical: true })];
+    const res = mergeWrapped(ai, rule);
+    expect(res).toHaveLength(3);
+    expect(res.filter((r) => r.kind === 'bracket')).toHaveLength(2);
+    expect(res.some((r) => r.y === 300)).toBe(true);
+  });
+
+  it('続きつきの欄・かっこの欄がなければ AI の結果のまま', () => {
     const ai = [f(0, 0, 10, 10)];
     expect(mergeWrapped(ai, [f(100, 100, 50, 50)])).toBe(ai);
   });

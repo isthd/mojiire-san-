@@ -7,7 +7,10 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import jpeg from 'jpeg-js';
 import { describe, expect, it } from 'vitest';
-import { detectAnswerFields, rgbaToGray, type AnswerField } from '../../src/lib/answerFields';
+import { detectAnswerFields, rgbaToGray, type AnswerField, type GrayImage } from '../../src/lib/answerFields';
+import { createNet, detectWithNet } from '../../src/lib/fieldNet/detect';
+import { mergeWrapped } from '../../src/lib/fieldNet/merge';
+import { DATA, LAYERS } from '../../src/lib/fieldNet/weights';
 
 // FIELDS_DATASET で別のデータセット（generate.py --seed 2 --out <dir> で作った確認用など）を評価できる
 const HERE = process.env.FIELDS_DATASET ?? dirname(fileURLToPath(import.meta.url));
@@ -55,8 +58,15 @@ interface Result {
   predictions: AnswerField[];
 }
 
+/** FIELDS_DETECTOR=rule で従来の方法だけを評価する。既定はアプリと同じ（解答欄検出 AI ＋ 従来の方法の続きつきの欄） */
+function detect(img: GrayImage): AnswerField[] {
+  const rule = detectAnswerFields(img);
+  if (process.env.FIELDS_DETECTOR === 'rule') return rule;
+  return mergeWrapped(detectWithNet(createNet(LAYERS, DATA), img), rule);
+}
+
 function evaluate(s: Sample): Result {
-  const predictions = detectAnswerFields(load(s.file));
+  const predictions = detect(load(s.file));
   const used = new Set<AnswerField>();
   const found: Label[] = [];
   const missed: Label[] = [];
@@ -134,8 +144,14 @@ describe('回答欄の検出（データセット）', () => {
   });
 
   it('全体の検出率と適合率が下がっていない', () => {
-    // 2026-11-30 時点：検出率 89.9%、適合率 99.3%
-    expect(recall).toBeGreaterThanOrEqual(0.88);
-    expect(precision).toBeGreaterThanOrEqual(0.98);
+    if (process.env.FIELDS_DETECTOR === 'rule') {
+      // 従来の方法だけ。2026-11-30 時点：検出率 89.9%、適合率 99.3%
+      expect(recall).toBeGreaterThanOrEqual(0.88);
+      expect(precision).toBeGreaterThanOrEqual(0.98);
+      return;
+    }
+    // アプリと同じ方法（AI ＋ 従来の方法の確かな欄）。2026-12-08 時点：検出率 97.5%、適合率 97.9%
+    expect(recall).toBeGreaterThanOrEqual(0.96);
+    expect(precision).toBeGreaterThanOrEqual(0.97);
   });
 });
