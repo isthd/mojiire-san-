@@ -34,6 +34,15 @@ python tune.py runs/v1/last.pt <比較用フォルダ>...                # し�
 python export.py runs/v1/last.pt                                 # アプリへ書き出し
 ```
 
+本物のプリント（`datasets/answer-fields` と同じ形で手で正解をつけたもの）も学習に使える。
+`make_real.py` が 4枚に1枚を確認用に取り分け、残りを1ページ30通りに加工して学習データにする。
+本物のプリントは著作物なので、画像も学習データもリポジトリには入れない（`datasets/answer-fields/downloaded/` は git の対象外）。
+
+```
+python make_real.py <データセット> <出力フォルダ>/real_dl <出力フォルダ>/real_dl_hold 30
+python train.py --data <出力フォルダ> --train_dirs real_dl,train2 --limit 20000 --init runs/v2/last.pt --out runs/v3 --epochs 1.5 --lr 1e-3 --eval_every 500
+```
+
 しきい値を変えたら、`src/lib/fieldNet/detect.ts` と `train.py` の `decode` の既定値もそろえる。
 
 ## 比べかた
@@ -58,3 +67,6 @@ python export.py runs/v1/last.pt                                 # アプリへ�
 1枚あたり約0.8秒（パソコン、Web Worker で動くので画面は止まらない）。
 
 学習の経過：本番の学習（4万枚）を10000ステップ → 第2版データ（3万枚、2段組・細かい文字・ページの曲がりを追加）を足して 11666 ステップ追加学習。
+→ 第3版：本物のドリル166ページ（30通りに加工して4980枚）と第2版データを合わせた2万枚で 2000 ステップ追加学習（best.pt）。
+取り分けた本物のドリル52ページ（726欄）で、アプリと同じ方法の検出率 80.6%→93.3%、適合率 56.9%→79.7%。
+`datasets/answer-fields` では検出率 97.4%・適合率 98.9%（第2版は 97.5%・97.9%）。

@@ -9,3 +9,6 @@ dist-artifact
 public/pdfjs
 public/videos
 datasets/answer-fields/out
+
+# ネットから集めたプリント（権利の都合で公開しない）
+datasets/answer-fields/downloaded
