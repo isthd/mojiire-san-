@@ -11,8 +11,15 @@ function coverOf(a: Rect, b: Rect): number {
   return (iw * ih) / Math.max(1, a.width * a.height);
 }
 
-function same(a: Rect, b: Rect): boolean {
-  return coverOf(a, b) > 0.5 || coverOf(b, a) > 0.5;
+/**
+ * AI の欄 ai を、従来の方法の確かな欄 sure で置き換えてよいか（同じ欄か）。
+ * - ai の大半が sure の中にある：sure が ai を含んでいるので置き換えてよい
+ * - sure の大半が ai の中にある：ai が sure と同じくらいの大きさのときだけ。
+ *   大きな ai の中に小さな sure が入っているだけ（大きな欄の中の小さなかっこ候補など）では、ai を消さない
+ */
+function same(ai: Rect, sure: Rect): boolean {
+  if (coverOf(ai, sure) > 0.5) return true;
+  return coverOf(sure, ai) > 0.5 && coverOf(ai, sure) > 0.3;
 }
 
 /**

@@ -158,6 +158,20 @@ describe('改行された欄の合わせ方', () => {
     expect(res.some((r) => r.y === 300)).toBe(true);
   });
 
+  it('大きな AI の欄の中に小さなかっこの欄があるだけなら、AI の欄を消さない', () => {
+    const ai = [f(100, 100, 300, 100)];
+    const rule = [f(150, 140, 40, 20, { kind: 'bracket' })];
+    const res = mergeWrapped(ai, rule);
+    expect(res).toHaveLength(2);
+    expect(res.some((r) => r.width === 300)).toBe(true);
+  });
+
+  it('AI の欄が従来の方法のかっこの欄より少し大きいだけなら置き換える', () => {
+    const ai = [f(100, 100, 200, 40)];
+    const rule = [f(110, 104, 170, 32, { kind: 'bracket' })];
+    expect(mergeWrapped(ai, rule)).toEqual(rule);
+  });
+
   it('続きつきの欄・かっこの欄がなければ AI の結果のまま', () => {
     const ai = [f(0, 0, 10, 10)];
     expect(mergeWrapped(ai, [f(100, 100, 50, 50)])).toBe(ai);

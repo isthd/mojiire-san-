@@ -23,6 +23,12 @@ export interface NewsEntry {
 
 export const NEWS: NewsEntry[] = [
   {
+    id: 35,
+    date: '2026-12-09',
+    features: [],
+    fixes: ['回答欄の自動検出で、大きな回答欄の中に小さな（　）があると、大きな回答欄が見つからなくなることがあったのを直しました。'],
+  },
+  {
     id: 34,
     date: '2026-12-08',
     features: [
