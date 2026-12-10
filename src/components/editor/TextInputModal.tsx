@@ -355,8 +355,12 @@ export function TextInputModal() {
           />
           {vertical && <VerticalCaret textareaRef={ref} deps={[open, fontFamily, bold, italic]} />}
         </div>
-        <div className="flex h-10 shrink-0 items-center gap-1 border-t border-neutral-100 pr-4 pl-2 text-[13px]">
-          <div role="group" aria-label="入力のしかた" className="flex items-center gap-0.5 rounded-lg bg-neutral-100 p-0.5">
+        <div className="flex min-h-10 shrink-0 items-center gap-1 border-t border-neutral-100 py-1 pr-4 pl-2 text-[13px]">
+          <div
+            role="group"
+            aria-label="入力のしかた"
+            className="flex shrink-0 items-center gap-0.5 rounded-lg bg-neutral-100 p-0.5"
+          >
             {MODES.map((x) => (
               <button
                 key={x.v}
@@ -373,9 +377,15 @@ export function TextInputModal() {
               </button>
             ))}
           </div>
-          <div aria-live="polite" className="ml-auto truncate pl-2 text-right tabular-nums text-neutral-500">
-            {charCount}文字
-            {charCount !== plainCount && <span className="ml-2 text-neutral-400">（表記 {plainCount}文字）</span>}
+          {/* 幅が足りないときは「（表記 ○文字）」を次の行に回して、途中で切れないようにする */}
+          <div
+            aria-live="polite"
+            className="ml-auto flex min-w-0 flex-wrap justify-end gap-x-2 pl-2 text-right leading-tight tabular-nums text-neutral-500"
+          >
+            <span className="whitespace-nowrap">{charCount}文字</span>
+            {charCount !== plainCount && (
+              <span className="whitespace-nowrap text-neutral-400">（表記 {plainCount}文字）</span>
+            )}
           </div>
         </div>
       </div>

@@ -23,6 +23,14 @@ export interface NewsEntry {
 
 export const NEWS: NewsEntry[] = [
   {
+    id: 36,
+    date: '2026-12-10',
+    features: [],
+    fixes: [
+      '文字の入力画面で、スマホなど幅のせまい画面や文字数が多いときに、右下の文字数（「（表記 ○文字）」の部分）が途中で切れて全部表示されないことがあったのを直しました。入りきらないときは2行に分けて表示します。',
+    ],
+  },
+  {
     id: 35,
     date: '2026-12-09',
     features: [],
