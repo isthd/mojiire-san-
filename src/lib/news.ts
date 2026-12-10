@@ -23,6 +23,14 @@ export interface NewsEntry {
 
 export const NEWS: NewsEntry[] = [
   {
+    id: 37,
+    date: '2026-12-10',
+    features: [],
+    fixes: [
+      'iPad で、確定したあとに出る候補から入れた漢字など、一部の漢字が読みの文字数で数えられず、文字数が少なく出ることがあったのを直しました（例：「視聴率」が「しちょう＋率」で5文字になっていたのを、6文字と数えます）。',
+    ],
+  },
+  {
     id: 36,
     date: '2026-12-10',
     features: [],

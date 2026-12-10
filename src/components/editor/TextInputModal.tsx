@@ -1,7 +1,7 @@
 // 文字の入力画面。上部に「横書き／縦書き／数式を入力」と「完了」。
 // 入力欄は常に DOM に置いておき、タップ処理の中で同期的にフォーカスする（iPad でキーボードを出すため）。
 import { Sigma } from 'lucide-react';
-import { useEffect, useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { measureText } from '../../canvas/describe';
 import { refreshCaret, registerTextArea } from '../../canvas/textEditController';
 import { addReading, countChars, countReadingChars, isKana } from '../../lib/charCount';
@@ -70,14 +70,24 @@ export function TextInputModal() {
       cancelAnimationFrame(raf);
     };
   }, [open, vertical, fontFamily, bold, italic]);
-  // 予測変換の読みを調べる辞書を、入力画面を開いたときに読み込んでおく
+  // 予測変換の読みを調べる辞書を、入力画面を開いたときに読み込んでおく。
+  // 読み込めたら文字数を数え直す（読みを記録できなかった漢字を辞書の読みで数えるため）
+  const [dictReady, setDictReady] = useState(isReadingDictLoaded);
   useEffect(() => {
-    if (open) loadReadingDict().catch(() => {});
+    if (!open) return;
+    let alive = true;
+    loadReadingDict()
+      .then(() => alive && setDictReady(true))
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
   }, [open]);
 
   const text = obj?.text ?? '';
-  // 漢字に変換した語は読みの文字数で数える（例: 邪悪 → じゃあく で4文字）
-  const charCount = countReadingChars(text, obj?.readings);
+  // 漢字に変換した語は読みの文字数で数える（例: 邪悪 → じゃあく で4文字）。
+  // iPad で確定後に出る候補から入れた漢字などは読みを記録できないので、辞書の読みで数える（視聴率 → しちょうりつ）
+  const charCount = countReadingChars(text, obj?.readings, dictReady ? (k) => guessReading(k) : undefined);
   const plainCount = countChars(text);
 
   const onCompositionStart = () => {

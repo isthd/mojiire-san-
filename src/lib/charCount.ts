@@ -23,15 +23,24 @@ export function isKana(s: string): boolean {
 /**
  * 読みで数えた文字数。変換した語（例: 邪悪）は入力した読み（じゃあく）の文字数で数える。
  * 後から一部を消すなどして表記が残っていない語は、そのままの文字数で数える。
+ * guess を渡すと、読みを記録できなかった漢字（iPad で確定後に出る候補から入れた漢字など）も、
+ * 辞書で調べた読みで数える。
  */
-export function countReadingChars(text: string, readings: readonly TextReading[] | undefined): number {
-  if (!readings?.length) return countChars(text);
-  // 長い表記から順に置き換える（「邪悪な魔王」と「魔王」が両方あるときなど）
-  const sorted = [...readings].sort((a, b) => b.s.length - a.s.length);
+export function countReadingChars(
+  text: string,
+  readings: readonly TextReading[] | undefined,
+  guess?: (kanji: string) => string | null,
+): number {
   let s = text;
-  for (const { s: surface, r } of sorted) {
-    if (surface) s = s.split(surface).join(r);
+  if (readings?.length) {
+    // 長い表記から順に置き換える（「邪悪な魔王」と「魔王」が両方あるときなど）
+    const sorted = [...readings].sort((a, b) => b.s.length - a.s.length);
+    for (const { s: surface, r } of sorted) {
+      if (surface) s = s.split(surface).join(r);
+    }
   }
+  // 送りがなも一緒に調べる（食べる → たべる。漢字だけだと「しょく」と読んでしまう）
+  if (guess) s = s.replace(/[\p{Script=Han}々〆ヶ]+[ぁ-ゖ]*/gu, (k) => guess(k) ?? k);
   return countChars(s);
 }
 

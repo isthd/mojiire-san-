@@ -46,6 +46,28 @@ describe('countReadingChars', () => {
     expect(countReadingChars('邪悪な魔王と魔王', r)).toBe(12);
   });
 
+  it('読みを記録できなかった漢字は guess で調べた読みで数える', () => {
+    const guess = (k: string) => ({ 率: 'りつ', 視聴率: 'しちょうりつ' })[k] ?? null;
+    // 視聴だけ読みがあり、率は候補から入って読みがない（iPad で 5文字 と出ていた例）
+    const r = addReading(undefined, '視聴', 'しちょう');
+    expect(countReadingChars('視聴率', r)).toBe(5);
+    expect(countReadingChars('視聴率', r, guess)).toBe(6);
+    expect(countReadingChars('視聴率', undefined, guess)).toBe(6);
+    // 辞書にない漢字はそのまま1文字
+    expect(countReadingChars('鬱', undefined, guess)).toBe(1);
+  });
+
+  it('本物の辞書で、送りがなも含めて読む', async () => {
+    const { guessReading, parseReadingDict, setReadingDict } = await import('./readingDict');
+    const { default: src } = await import('../data/readings.txt?raw');
+    setReadingDict(parseReadingDict(src));
+    const g = (k: string) => guessReading(k);
+    expect(countReadingChars('視聴率', addReading(undefined, '視聴', 'しちょう'), g)).toBe(6);
+    expect(countReadingChars('食べる', undefined, g)).toBe(3);
+    expect(countReadingChars('邪悪な心', addReading(undefined, '邪悪', 'じゃあく'), g)).toBe(8);
+    setReadingDict(null);
+  });
+
   it('かな判定', () => {
     expect(isKana('じゃあく')).toBe(true);
     expect(isKana('カタカナー')).toBe(true);
