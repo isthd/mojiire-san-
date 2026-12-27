@@ -1,4 +1,4 @@
-import { DEFAULT_TOOL_SETTINGS, useSettings } from '../../store/settingsStore';
+import { DEFAULT_TOOL_SETTINGS, useSettings, type SplashMode } from '../../store/settingsStore';
 import { useEditor } from '../../store/editorStore';
 import { toast } from '../../store/toastStore';
 import { Button, Modal, Segmented, Toggle } from '../ui/primitives';
@@ -34,6 +34,19 @@ export function SettingsDialog() {
             ]}
           />
           <p className="text-xs text-neutral-500">ホーム画面の右上のボタンでも切り替えられます。</p>
+        </div>
+        <div className="space-y-2 py-3">
+          <div className="text-[14px]">アプリを開いたときのロゴ</div>
+          <Segmented<SplashMode>
+            ariaLabel="アプリを開いたときのロゴ"
+            value={app.splash}
+            onChange={(splash) => setApp({ splash })}
+            options={[
+              { value: 'sound', label: '音あり' },
+              { value: 'silent', label: '音なし' },
+              { value: 'off', label: '出さない' },
+            ]}
+          />
         </div>
         <div className="space-y-2 py-3">
           <div className="text-[14px]">ツールの設定（色・サイズなど）を初期状態に戻す</div>

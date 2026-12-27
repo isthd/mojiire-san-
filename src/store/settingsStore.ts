@@ -50,11 +50,15 @@ export interface AppSettings {
   largeUI: boolean;
   /** ホーム画面のデザイン（new = 教科・期限で整理する新しいデザイン、classic = 以前のデザイン） */
   homeDesign: 'new' | 'classic';
+  /** 開いたときのロゴ（sound = 音あり、silent = 音なし、off = 出さない） */
+  splash: SplashMode;
   /**
    * 文字の入力モード。normal = キーボードの変換そのまま、hiragana = 漢字・カタカナに変換せずひらがなだけ
    */
   textInputMode: TextInputMode;
 }
+
+export type SplashMode = 'sound' | 'silent' | 'off';
 
 export type TextInputMode = 'normal' | 'hiragana';
 
@@ -95,7 +99,7 @@ export const useSettings = create<SettingsState>()(
   persist(
     (set) => ({
       tools: DEFAULT_TOOL_SETTINGS,
-      app: { penOnly: false, angleSnap: true, largeUI: false, homeDesign: 'new', textInputMode: 'normal' },
+      app: { penOnly: false, angleSnap: true, largeUI: false, homeDesign: 'new', splash: 'sound', textInputMode: 'normal' },
       setTool: (key, patch) => set((s) => ({ tools: { ...s.tools, [key]: { ...s.tools[key], ...patch } } })),
       setApp: (patch) => set((s) => ({ app: { ...s.app, ...patch } })),
     }),

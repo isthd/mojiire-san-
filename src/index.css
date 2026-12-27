@@ -117,3 +117,173 @@ input[type='number']::-webkit-inner-spin-button {
   animation: vertical-caret-blink 1s step-end infinite;
   animation-delay: 0.5s;
 }
+
+/* ===== 起動時のロゴ（SplashLogo）。光と星は「シャラン」の音（0.72秒〜）に合わせる ===== */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  background: radial-gradient(circle at 50% 42%, #fff 0%, #f2f6fc 55%, #e4edf9 100%);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.splash-leave {
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(1.04);
+  transition:
+    opacity 0.3s ease-out,
+    transform 0.3s ease-out;
+}
+.splash-stage {
+  position: relative;
+  width: 128px;
+  height: 128px;
+}
+.splash-icon {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 28px;
+  box-shadow: 0 18px 40px -12px rgb(10 90 194 / 0.45);
+  animation: splash-pop 0.6s cubic-bezier(0.3, 1.7, 0.5, 1) both;
+}
+.splash-ring {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--accent);
+  border-radius: 28px;
+  animation: splash-ring 0.8s 0.14s ease-out both;
+}
+.splash-paper {
+  animation: splash-paper 0.45s 0.16s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+.splash-x {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: splash-pop 0.35s 0.42s cubic-bezier(0.3, 1.7, 0.5, 1) both;
+}
+.splash-pen {
+  stroke-dasharray: 1 2;
+  animation: splash-pen 0.4s 0.4s ease-in-out both;
+}
+.splash-shine {
+  animation: splash-shine 0.6s 0.72s ease-in-out both;
+}
+.splash-star {
+  position: absolute;
+  animation: splash-star 0.7s ease-out both;
+}
+.splash-star-1 {
+  top: -22px;
+  right: -24px;
+  width: 30px;
+  color: #ffc533;
+  animation-delay: 0.95s;
+}
+.splash-star-2 {
+  top: 18px;
+  right: -40px;
+  width: 16px;
+  color: #ff6b61;
+  animation-delay: 1.05s;
+}
+.splash-star-3 {
+  bottom: 2px;
+  left: -30px;
+  width: 20px;
+  color: #3aa0ff;
+  animation-delay: 0.8s;
+}
+.splash-name {
+  display: flex;
+  gap: 0.08em;
+  font-family: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.splash-name span {
+  animation: splash-letter 0.4s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+@keyframes splash-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  40% {
+    opacity: 1;
+  }
+}
+@keyframes splash-ring {
+  from {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+@keyframes splash-paper {
+  from {
+    opacity: 0;
+    transform: translateY(160px);
+  }
+}
+@keyframes splash-pen {
+  from {
+    opacity: 0;
+    stroke-dashoffset: 1;
+  }
+  5% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes splash-shine {
+  to {
+    transform: translateX(960px);
+  }
+}
+@keyframes splash-star {
+  from {
+    opacity: 0;
+    transform: scale(0) rotate(-60deg);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.15) rotate(0);
+  }
+  to {
+    opacity: 0.9;
+    transform: scale(0.85) rotate(10deg);
+  }
+}
+@keyframes splash-letter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+/* 「視差効果を減らす」の設定では、動かさずにロゴだけを出す */
+@media (prefers-reduced-motion: reduce) {
+  .splash :is(.splash-icon, .splash-paper, .splash-x, .splash-pen, .splash-name span) {
+    animation: none;
+  }
+  .splash :is(.splash-ring, .splash-shine, .splash-star) {
+    display: none;
+  }
+  .splash-leave {
+    transform: none;
+  }
+}

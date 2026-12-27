@@ -5,6 +5,7 @@ import { HomeScreen } from './components/home/HomeScreen';
 import { HowToVideoDialog } from './components/ui/HowToVideoDialog';
 import { NewsDialog } from './components/ui/NewsDialog';
 import { Toasts } from './components/ui/Overlays';
+import { SplashLogo } from './components/ui/SplashLogo';
 import { initInbox } from './storage/inbox';
 import { useSettings } from './store/settingsStore';
 
@@ -54,6 +55,7 @@ export default function App() {
       <Toasts />
       <NewsDialog />
       <HowToVideoDialog />
+      <SplashLogo />
     </>
   );
 }
